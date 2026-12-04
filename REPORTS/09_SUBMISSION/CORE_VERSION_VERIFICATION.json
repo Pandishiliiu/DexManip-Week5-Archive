@@ -1,0 +1,62 @@
+[
+  {
+    "run": "kuka_frozen_final",
+    "execute_commit": "af6a8a8ae4de27b71482591e9625befef3c67fc4",
+    "core_files_match_final": {
+      "evaluation/contact_pairs.py": true,
+      "evaluation/support_residual/overload.py": true,
+      "evaluation/support_residual/policy.py": true,
+      "evaluation/support_residual/ppo.py": true,
+      "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py": true,
+      "isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py": true
+    }
+  },
+  {
+    "run": "kuka_insertion_fault_final",
+    "execute_commit": "827822aa1cb535bcc442405f86eb41d50318f1f0",
+    "core_files_match_final": {
+      "evaluation/contact_pairs.py": true,
+      "evaluation/support_residual/overload.py": true,
+      "evaluation/support_residual/policy.py": true,
+      "evaluation/support_residual/ppo.py": true,
+      "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py": true,
+      "isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py": true
+    }
+  },
+  {
+    "run": "kuka_fault_final",
+    "execute_commit": "827822aa1cb535bcc442405f86eb41d50318f1f0",
+    "core_files_match_final": {
+      "evaluation/contact_pairs.py": true,
+      "evaluation/support_residual/overload.py": true,
+      "evaluation/support_residual/policy.py": true,
+      "evaluation/support_residual/ppo.py": true,
+      "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py": true,
+      "isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py": true
+    }
+  },
+  {
+    "run": "kuka_success_verified_final",
+    "execute_commit": "f0f96f4ca2db73796b716bb6fc4dfd0bd077f2b3",
+    "core_files_match_final": {
+      "evaluation/contact_pairs.py": true,
+      "evaluation/support_residual/overload.py": true,
+      "evaluation/support_residual/policy.py": true,
+      "evaluation/support_residual/ppo.py": true,
+      "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py": true,
+      "isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py": true
+    }
+  },
+  {
+    "run": "kuka_benchmark_telemetry_final",
+    "execute_commit": "8bb4e0307ea923b04a6fd8cb5200b7d795f14583",
+    "core_files_match_final": {
+      "evaluation/contact_pairs.py": true,
+      "evaluation/support_residual/overload.py": true,
+      "evaluation/support_residual/policy.py": true,
+      "evaluation/support_residual/ppo.py": true,
+      "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py": true,
+      "isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py": true
+    }
+  }
+]

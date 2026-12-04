@@ -1,0 +1,11 @@
+# 实际奖励与控制消费
+
+KUKA真实物理链路调用原有support_residual.ppo.step_env，未另写PPO。kuka_success_verified_final使用冻结团队起点，234个控制步终止，插入与撤手均成功；69个无注入的实际物理控制步产生非零过载惩罚。基础Actor、归一化state前后SHA相同。所有R1/R2配置保留140维基础观测及既有SAPG列，残差Actor保持18维，动作保持29维。
+
+kuka_insertion_fault_final在实际生产者/缓存边界注入20N世界X向力：三个步骤总/侧向reward=[-1,-3]；后三步direction_valid=False时=[-1,0]。raw_sensor_force_w保留未改物理读数，producer_input_force_w单独标注注入。后续65个正常来源步骤也有真实超限惩罚，不能把六个注入步骤当作自然物理载荷。
+
+kuka_fault_final双物理环境通过旧episode拒收、缺测/非有限/过期与恢复。控制器下一步读取原pair缓存，失效时active关闭；相关reward分支也关闭。单个指尖失效不连带关闭无依赖的peg_socket项。首次接触不能追溯归给动作前未激活的命令。
+
+FR3同一overload函数仅为函数级诊断输出，不是FR3 PPO实际训练reward。记录版peg_socket峰值0.118N，未达到10/5N配置值，诊断惩罚为0；不给“接触出现”正分。真实控制消费沿用原load-transfer上一子步summary，加上本适配器的pair有效性约束；录制失败发生于进入release前，所以该条未实际执行release负载转移。21s探索版本确实执行过原load-transfer，但不同版本/录制条件分别保留，不冒充当前记录版消费事件。
+
+右指—peg与左指—socket目前只有mask/载荷诊断，没有凭空增加奖励。连续量实际进入KUKA过载幅度，mask提供建立/消失信息；正式Actor没有新增接触输入，因此mask-vs-continuous是同日志成对诊断，不是闭环或等预算训练消融。

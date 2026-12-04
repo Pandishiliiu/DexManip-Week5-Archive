@@ -1,0 +1,22 @@
+From 04848ef77ee74e26b0a19268cd2addd4ebd205ef Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:46:37 +0800
+Subject: [PATCH 04/14] fix: keep frozen task URDF bytes identical across
+ checkouts
+
+---
+ .gitattributes | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.gitattributes b/.gitattributes
+index 952cc4d..b668e35 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1,2 +1,4 @@
+ # Frozen release metadata is byte-hashed; never rewrite line endings.
+ play2perfect/assets/evaluation/week4/test_starts_v1/*.json -text
++play2perfect/assets/urdf/peg_in_hole/lpeg_matchedmass/lpeg_matchedmass.urdf -text
++play2perfect/assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf -text
+-- 
+2.53.0.windows.2
+

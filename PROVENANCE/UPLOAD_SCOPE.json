@@ -1,0 +1,23 @@
+{
+  "account": "Pandishiliiu",
+  "repository": "DexManip-Week5-Archive",
+  "visibility": "private",
+  "source_repository": "https://github.com/Hengos11/DexManip",
+  "team_pr": "https://github.com/Hengos11/DexManip/pull/10",
+  "source_head": "05a6f5832c2241a890a1273006b781225c5a3946",
+  "source_main": "a8f84f11fca250c25b66252a9e1f49f77f13e1de",
+  "client_date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "scope": "All generated Week5 code, reports, all plots, tests, raw sensor traces, successful/failed/exploratory runs, actual camera images/videos and reproducibility evidence.",
+  "excluded_scope": "Teammate dependency checkout/archive, Python environments, simulator cache/USD conversion assets, ffmpeg/gh binaries, pretrained checkpoints, credentials. These are dependencies or caches, not personal experimental results.",
+  "extra_raw_files": [
+    "delivery_location.json",
+    "final_git_receipt.json",
+    "pr_view_final.json",
+    "fr3_final_001/position_targets_rad.npy",
+    "fr3_final_001/working_tree.patch",
+    "fr3_pairs_001/working_tree.patch",
+    "fr3_pairs_002/position_targets_rad.npy",
+    "fr3_pairs_002/working_tree.patch"
+  ]
+}

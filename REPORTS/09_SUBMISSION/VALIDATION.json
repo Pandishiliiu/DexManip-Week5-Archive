@@ -1,0 +1,13 @@
+{
+  "unit_exit_code": 0,
+  "unit_tests": 46,
+  "physical_matrix_pass": 16,
+  "physical_matrix_total": 16,
+  "benchmark_status": "PASS",
+  "benchmark_exit_code": 0,
+  "core_execution_commit": "8bb4e0307ea923b04a6fd8cb5200b7d795f14583",
+  "diff_check_exit_code": 0,
+  "leakcheck_exit_code": 0,
+  "pdf_glyph_checks": "6/6 PASS; minimum 5pt",
+  "figure_static_preflight": "18 PASS, 2 WARN (engineering PNG300dpi, no TIFF requested), 0 FAIL"
+}

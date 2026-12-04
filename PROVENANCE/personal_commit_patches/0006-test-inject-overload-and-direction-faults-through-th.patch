@@ -1,0 +1,107 @@
+From da7c8adb2e5322b9425e0231fa7fc1f26ab7f35b Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:51:08 +0800
+Subject: [PATCH 06/14] test: inject overload and direction faults through the
+ physical producer chain
+
+---
+ .../tasks/precise_assembly/spring_socket_env.py |  9 +++++++++
+ play2perfect/scripts/run_week5_contact.py       | 17 ++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+index 9e660d8..27cdc46 100644
+--- a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
++++ b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+@@ -109,6 +109,11 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         if injection is not None:
+             raw, sampled, present, sample_episode = injection(
+                 raw, sampled, present, sample_episode, now)
++        if getattr(self, "record_episode_diagnostics", False):
++            self.contact_pair_input_w = raw.clone()
++            self.contact_pair_input_present = present.clone()
++            self.contact_pair_input_sampled = sampled.clone()
++            self.contact_pair_input_episode = sample_episode.clone()
+         spec = self.contact_pairs.specs["peg_socket"]
+         self.contact_pairs.update("peg_socket", raw, now, sampled=sampled,
+             present=present, sample_episode_id=sample_episode,
+@@ -146,6 +151,9 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         direction_valid = ((quat_norm[:, 0] - 1).abs() < 1e-4) & torch.isfinite(axis_w).all(dim=1)
+         # The parent advances successes after this capture, including on terminal steps.
+         stage = self._successes.clone()
++        direction_injection = getattr(self, "contact_pair_direction_injector", None)
++        if direction_injection is not None:
++            direction_valid = direction_injection(direction_valid)
+         excess, eligible = overload_sample(
+             stage, self._num_insertion_goals - 1,
+             force_w, axis_w, direction_valid, self.overload_limits_n,
+@@ -156,6 +164,7 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         self.extras["overload_excess"] = excess
+         self.extras["overload_eligible"] = eligible
+         self.extras["overload_stage"] = stage
++        self.extras["overload_direction_valid"] = direction_valid.clone()
+ 
+     def _refresh_socket_target(self, env_ids=None):
+         ids = self.socket_support.ids if env_ids is None else env_ids
+diff --git a/play2perfect/scripts/run_week5_contact.py b/play2perfect/scripts/run_week5_contact.py
+index 7c26496..87bc814 100644
+--- a/play2perfect/scripts/run_week5_contact.py
++++ b/play2perfect/scripts/run_week5_contact.py
+@@ -81,7 +81,7 @@ def main():
+             cfg=env.cfg
+         else:
+             env = SpringSocketEnv(cfg, overload_limits_n=[10., 5.])
+-        env.record_episode_diagnostics = True
++        env.record_episode_diagnostics = not args.benchmark
+         camera = None
+         if args.record:
+             from isaaclab.sensors import Camera, CameraCfg
+@@ -130,6 +130,7 @@ def main():
+         initial_counter = env.common_step_counter
+         old_episode = None
+         event = {"name":"normal"}
++        insertion_fault_steps = 0
+         def inject(raw, sampled, present, episode, now):
+             nonlocal old_episode
+             t = env.common_step_counter - initial_counter
+@@ -142,9 +143,16 @@ def main():
+                 raw[0, 0, 0, 0] = torch.nan; event["name"] = "nonfinite"
+             elif 53 <= t < 56 and old_episode is not None:
+                 episode[0] = old_episode[0]; event["name"] = "late_old_episode"
++            if 1 <= insertion_fault_steps <= 6:
++                raw[0,0,0] = raw.new_tensor([20.,0.,0.])
++                event["name"] = "injected_overload_direction_invalid" if insertion_fault_steps>=4 else "injected_overload"
+             return raw, sampled, present, episode
+         if args.faults:
+             env.contact_pair_fault_injector = inject
++            def inject_direction(valid):
++                if 4<=insertion_fault_steps<=6:valid[0]=False
++                return valid
++            env.contact_pair_direction_injector=inject_direction
+         capture = {}
+         original_rewards = env._get_rewards
+         def capture_rewards():
+@@ -157,6 +165,11 @@ def main():
+                 control_step=env.common_step_counter, physics_step=env._sim_step_counter,
+                 stage=cpu(env.extras["overload_stage"]), peg_socket={k:cpu(v) if torch.is_tensor(v) else v
+                     for k,v in sample.items()}, raw_sensor_force_w=cpu(env.contact_pair_raw_w),
++                producer_input_force_w=cpu(env.contact_pair_input_w),
++                producer_input_present=cpu(env.contact_pair_input_present),
++                producer_input_sampled=cpu(env.contact_pair_input_sampled),
++                producer_input_episode=cpu(env.contact_pair_input_episode),
++                direction_valid=cpu(env.extras["overload_direction_valid"]),
+                 right_hand_peg=None, left_hand_socket=None,
+                 legacy_left_hand_peg=None if env.contact_features is None else {k:cpu(v) for k,v in env.contact_features.snapshot().items()},
+                 relative_position_socket_m=cpu(relp), relative_orientation_socket_wxyz=cpu(relq),
+@@ -201,6 +214,8 @@ def main():
+                 torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
+                 started = time.perf_counter()
+                 for step in range(1, measurement_steps+1):
++                    if args.faults and int(env._successes[0])==env._num_insertion_goals-1:
++                        insertion_fault_steps+=1
+                     residual_obs = controller.observation()
+                     active = controller.active_mask(residual_obs)
+                     controller.command(torch.zeros(env.num_envs, 2, device=env.device), active)
+-- 
+2.53.0.windows.2
+

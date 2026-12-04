@@ -1,0 +1,40 @@
+From 908eb4583551cdfa756fc679233271028e87413c Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:45:21 +0800
+Subject: [PATCH 02/14] test: keep standalone overload checks and scene adapter
+ reproducible
+
+---
+ .../isaacsimenvs/tasks/precise_assembly/spring_socket_env.py  | 3 +--
+ play2perfect/tests/test_r2_overload.py                        | 4 ++++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+index a7e4d6f..9e660d8 100644
+--- a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
++++ b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+@@ -47,8 +47,7 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         self._support_ready = True
+ 
+     def _setup_scene(self):
+-        setup_scene(self, dynamic_socket=True, track_peg_contact=self.track_peg_contact,
+-)
++        setup_scene(self, dynamic_socket=True, track_peg_contact=self.track_peg_contact)
+ 
+     def _reset_peg_episode(self, env_ids, initial_state=None):
+         super()._reset_peg_episode(env_ids, initial_state)
+diff --git a/play2perfect/tests/test_r2_overload.py b/play2perfect/tests/test_r2_overload.py
+index a196454..1bc977e 100644
+--- a/play2perfect/tests/test_r2_overload.py
++++ b/play2perfect/tests/test_r2_overload.py
+@@ -1,3 +1,7 @@
++import sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
+ import unittest
+ from types import SimpleNamespace
+ from unittest.mock import Mock
+-- 
+2.53.0.windows.2
+

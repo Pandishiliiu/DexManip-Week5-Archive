@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "source": "REAL_GPU_PHYSICS",
+  "platform": "KUKA-left-Sharpa",
+  "support_mode": "spring",
+  "seed": 314159,
+  "checkpoint_sha256": "7e61015dad660430ab07bab4f715c90c6f76b84cc358da6be81319a6aee09990",
+  "commit": "827822aa1cb535bcc442405f86eb41d50318f1f0",
+  "residual_checkpoint": null,
+  "residual_mode": "zero reference; existing formal R2 reward consumer",
+  "unavailable": [
+    "right_hand_peg",
+    "left_hand_socket",
+    "contact_pos",
+    "friction",
+    "wrench"
+  ],
+  "reset_probes": [
+    {
+      "initial_object_z_m": 0.6228756904602051,
+      "min_object_z_m": 0.5504496097564697,
+      "max_object_z_m": 0.6228756904602051,
+      "final_object_position_m": [
+        0.1257491111755371,
+        -0.10489065200090408,
+        0.5504496097564697
+      ],
+      "table_pose": [
+        0.0,
+        0.0,
+        0.3799999952316284,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fell": false,
+      "ejected": false,
+      "first_invalid_physics_step": null,
+      "first_invalid_object_position_m": null,
+      "first_invalid_object_velocity_m_s": null,
+      "physics_steps": 24,
+      "duration_s": 0.2,
+      "object_fall_height_m": 0.1,
+      "table_half_extents_xy_m": [
+        0.2375,
+        0.2
+      ],
+      "reason": null,
+      "first_invalid_time_s": null
+    },
+    {
+      "initial_object_z_m": 0.6425713300704956,
+      "min_object_z_m": 0.5409393310546875,
+      "max_object_z_m": 0.6425713300704956,
+      "final_object_position_m": [
+        -0.00458914041519165,
+        0.07311427593231201,
+        0.5409393310546875
+      ],
+      "table_pose": [
+        0.0,
+        0.0,
+        0.3799999952316284,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fell": false,
+      "ejected": false,
+      "first_invalid_physics_step": null,
+      "first_invalid_object_position_m": null,
+      "first_invalid_object_velocity_m_s": null,
+      "physics_steps": 24,
+      "duration_s": 0.2,
+      "object_fall_height_m": 0.1,
+      "table_half_extents_xy_m": [
+        0.2375,
+        0.2
+      ],
+      "reason": null,
+      "first_invalid_time_s": null
+    }
+  ],
+  "criteria": {
+    "criteria_version": "tight_insertion_withdrawal_v1",
+    "insertion": "all_subgoals_reached",
+    "final_insertion_keypoint_tolerance_m": 0.015,
+    "consecutive_near_goal_steps": 10,
+    "withdrawal_required": true,
+    "withdrawal_keypoint_tolerance_m": 0.0075,
+    "withdrawal_mean_fingertip_distance_threshold_m": 0.1
+  },
+  "physics_dt": 0.008333333333333333,
+  "control_dt": 0.016666666666666666,
+  "num_envs": 2,
+  "base_observation_shape": [
+    2,
+    141
+  ],
+  "residual_observation_shape": [
+    2,
+    18
+  ],
+  "pair_map": {
+    "peg_socket": {
+      "pair_id": "peg_socket",
+      "measured_body": "/World/envs/env_.*/Hole/hole",
+      "filtered_body": "/World/envs/env_.*/Object/lpeg_matchedmass",
+      "hand_side": null,
+      "fingers": 1
+    }
+  },
+  "sensor_shapes": {
+    "p2p_finger_thumb_peg": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "p2p_finger_index_peg": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "p2p_finger_middle_peg": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "p2p_finger_ring_peg": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "p2p_finger_pinky_peg": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "peg_socket_contact": [
+      2,
+      1,
+      1,
+      3
+    ]
+  },
+  "initial_state_sha256": "412742b20caea55c9ddacf10513039e56c7c3e4906035dd6604427c1b7683286",
+  "base_state_before_sha256": "36acfaa350d2daf93c2dd6761aac7dc44aaabb9b056ec60475a6886a0803e7b8",
+  "matched_initial_state_hashes": [
+    "c3a61bda047df234f39b9d2ae0ef6c2d49bde0f52fac4b0c76aa253e44c0e281",
+    "ea9800993463fa06e08e5ce05a0cd519506f3ae487ed633f8b82f667370a29c7",
+    "146d0c39c9a7d9972b5de60d6a2fe5edcc2993544d5c2de771cb5b8b5ec8b3ca",
+    "c3a61bda047df234f39b9d2ae0ef6c2d49bde0f52fac4b0c76aa253e44c0e281",
+    "5d91999b3c49759e247b96b312f6cfe2a3060c2c9af207c36ba08110b4adeca3",
+    "5d91999b3c49759e247b96b312f6cfe2a3060c2c9af207c36ba08110b4adeca3"
+  ],
+  "base_state_after_sha256": "36acfaa350d2daf93c2dd6761aac7dc44aaabb9b056ec60475a6886a0803e7b8",
+  "base_frozen_unchanged": true,
+  "measurements": [
+    {
+      "repeat": 0,
+      "enabled": false,
+      "wall_s": 6.3214518000604585,
+      "env_steps_s": 25.310641457152258,
+      "control_step_ms": 79.01814750075573,
+      "peak_allocated": 68134912,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    },
+    {
+      "repeat": 0,
+      "enabled": true,
+      "wall_s": 7.813932699966244,
+      "env_steps_s": 20.47624495162227,
+      "control_step_ms": 97.67415874957805,
+      "peak_allocated": 68136960,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    },
+    {
+      "repeat": 1,
+      "enabled": true,
+      "wall_s": 8.033703400054947,
+      "env_steps_s": 19.916094985396857,
+      "control_step_ms": 100.42129250068683,
+      "peak_allocated": 68136960,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    },
+    {
+      "repeat": 1,
+      "enabled": false,
+      "wall_s": 6.580539999995381,
+      "env_steps_s": 24.31411403929044,
+      "control_step_ms": 82.25674999994226,
+      "peak_allocated": 68136960,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    },
+    {
+      "repeat": 2,
+      "enabled": false,
+      "wall_s": 7.453959899954498,
+      "env_steps_s": 21.465100717938757,
+      "control_step_ms": 93.17449874943122,
+      "peak_allocated": 68136960,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    },
+    {
+      "repeat": 2,
+      "enabled": true,
+      "wall_s": 9.310766800073907,
+      "env_steps_s": 17.18440633683683,
+      "control_step_ms": 116.38458500092383,
+      "peak_allocated": 68136960,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 80
+    }
+  ],
+  "normal_contact_steps": 0,
+  "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "termination": "bounded diagnostic; natural done flags retained",
+  "note": "Diagnostic R2 consumption, no PPO training or success-rate claim"
+}

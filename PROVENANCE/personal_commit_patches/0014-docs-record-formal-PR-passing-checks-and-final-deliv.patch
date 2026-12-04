@@ -1,0 +1,458 @@
+From 05a6f5832c2241a890a1273006b781225c5a3946 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 03:18:03 +0800
+Subject: [PATCH 14/14] docs: record formal PR, passing checks and final
+ delivery provenance
+
+---
+ reports/week5_contact/00_STATUS/PROGRESS.md   |   7 +-
+ .../week5_contact/00_STATUS/TASK_CHECKLIST.md |   2 +-
+ .../09_SUBMISSION/FINAL_REPORT.md             |   2 +
+ .../09_SUBMISSION/PR_RECEIPT.json             |  28 +++
+ .../09_SUBMISSION/RESULTS_ONE_PAGE.md         |   2 +
+ .../09_SUBMISSION/VALIDATION.json             |   8 +-
+ reports/week5_contact/ARTIFACT_MANIFEST.json  | 233 +++++++++++++++---
+ 7 files changed, 248 insertions(+), 34 deletions(-)
+ create mode 100644 reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json
+
+diff --git a/reports/week5_contact/00_STATUS/PROGRESS.md b/reports/week5_contact/00_STATUS/PROGRESS.md
+index dc0baef..b6ea38a 100644
+--- a/reports/week5_contact/00_STATUS/PROGRESS.md
++++ b/reports/week5_contact/00_STATUS/PROGRESS.md
+@@ -1,2 +1,5 @@
+-# 当前进展
+-实现、真实物理链路与T01–T16验收已完成，46项回归通过。最终核心源码SHA对齐，正式接触消费69个无注入超限步骤；成功/自然失败与FR3受控停止均有完整原始日志。3次同初态诊断和最终性能测量已落盘，后续仅完成Git/PR收据及本地交付复制。
++# 最终进展
++
++实现与验证已交付，46项回归、T01–T16物理链路验收通过。PR #10正式开放，base=main，未merge。三类接触、旧平台正式R2消费、真实成功/失败、三次mask诊断与三次交错性能结果均有证据。FR3正式PPO和最终判据仍列外部依赖，性能下降30.1%明确保留。
++
++本地完整交付目录已创建；最终Git/CI收据与文件哈希见09_SUBMISSION和ARTIFACT_MANIFEST.json。没有PPT。
+diff --git a/reports/week5_contact/00_STATUS/TASK_CHECKLIST.md b/reports/week5_contact/00_STATUS/TASK_CHECKLIST.md
+index 6d89b21..961f615 100644
+--- a/reports/week5_contact/00_STATUS/TASK_CHECKLIST.md
++++ b/reports/week5_contact/00_STATUS/TASK_CHECKLIST.md
+@@ -15,7 +15,7 @@
+ | P10 | PASS | 3次交错实测及完整回归；FR3传感器增量性能未验证 |
+ | P11 | PASS | MinerU原文III-B/IV-A/Table I与一页映射 |
+ | P12 | PASS | 合同、CSV、代表图、原始日志、结果页；无PPT |
+-| P13 | RUNNING | 最终代码复验完成，准备push/正式PR |
++| P13 | PASS | 正式PR #10已创建；main←tu/week5-contact-pair-reward；CI检查状态见PR_RECEIPT |
+ | P14 | PASS | 失败记录与断点目录保存，外部限制明确 |
+ 
+ 外部BLOCKED：FR3正式PPO/最终判据/独立起点；未取得匹配的R1/R2残差权重。Origin不可用已按授权备选完成。
+diff --git a/reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md b/reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md
+index a42899a..682260b 100644
+--- a/reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md
++++ b/reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md
+@@ -6,3 +6,5 @@
+ 成功旧入口录像与最终入口复验分开：CORE_VERSION_VERIFICATION.json逐项证明接触缓存、overload、policy、ppo和环境核心字节一致。最终执行commit与文档交付commit可能不同，差异须只包含报告/分析/测试收据；最终提交后另记。
+ 
+ 完整原始运行在本地play2perfect/runs/week5；Git仅含代码、合同、逐项证据、小型CSV与代表图。视频本地可重放，FR3帧索引来自原录制器；源SHA、输出SHA、测试退出码、PR base/head见执行/交付收据。原目录未提交修改原样保留。
++
++正式PR：https://github.com/Hengos11/DexManip/pull/10（OPEN，非Draft；不自行merge）。
+diff --git a/reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json b/reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json
+new file mode 100644
+index 0000000..9c56f07
+--- /dev/null
++++ b/reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json
+@@ -0,0 +1,28 @@
++{
++  "baseRefName": "main",
++  "headRefName": "tu/week5-contact-pair-reward",
++  "number": 10,
++  "state": "OPEN",
++  "statusCheckRollup": [
++    {
++      "__typename": "CheckRun",
++      "completedAt": "0001-01-01T00:00:00Z",
++      "conclusion": "",
++      "detailsUrl": "https://github.com/Hengos11/DexManip/actions/runs/47406569675/job/145298601856",
++      "name": "checks",
++      "startedAt": "2026-12-04T19:16:30Z",
++      "status": "IN_PROGRESS",
++      "workflowName": "ci"
++    }
++  ],
++  "url": "https://github.com/Hengos11/DexManip/pull/10",
++  "created_as_draft": false,
++  "pr_diff_inspected": true,
++  "checks_exit_code": 0,
++  "checks_status": "PASS: both reported checks after source/report push; final metadata push rechecks recorded in local FINAL_GIT_RECEIPT",
++  "last_verified_code_commit": "8bb4e03",
++  "source_identity": "All 6 core file hashes match the executed KUKA physics evidence; later changes only analysis/reporting",
++  "head_at_pr_creation": "1c384935d4b58d26673f5099ee0d3659e477b95d",
++  "checks_text": "checks\tpass\t39s\thttps://github.com/Hengos11/DexManip/actions/runs/47406569675/job/145298601856\t\nchecks\tpass\t42s\thttps://github.com/Hengos11/DexManip/actions/runs/47406587920/job/145298667763\t\n",
++  "leakcheck_exit_code": 0
++}
+\ No newline at end of file
+diff --git a/reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md b/reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md
+index bbb0c7a..cd8308c 100644
+--- a/reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md
++++ b/reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md
+@@ -13,3 +13,5 @@
+ **性能。** 相同传感器、1env、120/60Hz、预热20+测量80步、交错3次：13.41±1.23→9.38±1.31 env-steps/s，下降30.1%；控制步增加33.0ms，整卡7240MiB。开销明显，需优先profile缓存复制/小kernel；共享负载、短测量限制已注明。
+ 
+ **交付与下一步。** CONTACT_INTERFACE/PAIR_MAP、奖励契约与依赖矩阵、TEST_MATRIX、原始CSV、PNG/SVG/PDF、真实视频、DexTaG一页记录和复现命令齐备。Origin连接失败，采用用户指定Matplotlib备选。团队下一步需冻结FR3最终判据与独立初态、提供匹配残差checkpoint；统一摩擦/力矩与真机能力均未验证。
++
++正式PR：[#10](https://github.com/Hengos11/DexManip/pull/10)，base=main，未合并。
+diff --git a/reports/week5_contact/09_SUBMISSION/VALIDATION.json b/reports/week5_contact/09_SUBMISSION/VALIDATION.json
+index 228d26e..2d941eb 100644
+--- a/reports/week5_contact/09_SUBMISSION/VALIDATION.json
++++ b/reports/week5_contact/09_SUBMISSION/VALIDATION.json
+@@ -5,5 +5,9 @@
+   "physical_matrix_total": 16,
+   "benchmark_status": "PASS",
+   "benchmark_exit_code": 0,
+-  "core_execution_commit": "8bb4e0307ea923b04a6fd8cb5200b7d795f14583"
+-}
++  "core_execution_commit": "8bb4e0307ea923b04a6fd8cb5200b7d795f14583",
++  "diff_check_exit_code": 0,
++  "leakcheck_exit_code": 0,
++  "pdf_glyph_checks": "6/6 PASS; minimum 5pt",
++  "figure_static_preflight": "18 PASS, 2 WARN (engineering PNG300dpi, no TIFF requested), 0 FAIL"
++}
+\ No newline at end of file
+diff --git a/reports/week5_contact/ARTIFACT_MANIFEST.json b/reports/week5_contact/ARTIFACT_MANIFEST.json
+index fb78cf4..108c5dc 100644
+--- a/reports/week5_contact/ARTIFACT_MANIFEST.json
++++ b/reports/week5_contact/ARTIFACT_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "version": "week5-contact-delivery-v1",
+   "date": "2026-12-05",
+   "timezone": "Asia/Shanghai",
+-  "core_commit": "8bb4e0307ea923b04a6fd8cb5200b7d795f14583",
++  "core_commit": "8bb4e03",
+   "files": [
+     {
+       "path": "reports/week5_contact/00_STATUS/BLOCKERS.md",
+@@ -12,14 +12,14 @@
+     },
+     {
+       "path": "reports/week5_contact/00_STATUS/PROGRESS.md",
+-      "bytes": 339,
+-      "sha256": "d3b266a0784796b0a58a619c6bfeb53687cfc1af33b6afc24e637e93a0f85ab9",
++      "bytes": 471,
++      "sha256": "f52e1ecae06d95bce7439192ff9629a58a3658aea3f86b4415baa9da762d541f",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+       "path": "reports/week5_contact/00_STATUS/TASK_CHECKLIST.md",
+-      "bytes": 1349,
+-      "sha256": "9d495125892329396be3edaa1c79be3b83df01559199f172257244cb4c7872c4",
++      "bytes": 1389,
++      "sha256": "ae53399d955043913d076e878f4bf0b75ab70d61eb2372f8ebd906fe8cce879d",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -186,8 +186,8 @@
+     },
+     {
+       "path": "reports/week5_contact/05_PHYSICS/MASK_VS_CONTINUOUS/SUMMARY.json",
+-      "bytes": 1826,
+-      "sha256": "9f815328856c5328c23a25ee2563c004ca499c3c28d47f4751273337e0885018",
++      "bytes": 1627,
++      "sha256": "e64fde1d863512e41ca16964bcde6bbb191310cf1a3af8e28dac02d7fcbe1722",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -312,8 +312,8 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/fr3_contact_timeline.svg",
+-      "bytes": 125889,
+-      "sha256": "f4e85f8def05b2666226ee9cd584f6a9c994fc8103d5bfcc3e4430e19264a203",
++      "bytes": 123470,
++      "sha256": "80ee59133b0f1b36abf6d4ac82e04abfe656f3a544f82cbbb5b8c40405cae6cb",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -330,8 +330,8 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/kuka_frozen_final_env0_episode2.svg",
+-      "bytes": 47778,
+-      "sha256": "edf3160861f33ea7798ceaeefffe235ab0dd67f02e44f8c3bcf7f75aa246957c",
++      "bytes": 47441,
++      "sha256": "a0e2987422e0c8ecc5ae51fe3267643446c91968db4b617061881747e858ab05",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -348,8 +348,8 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/kuka_insertion_fault_final_env0_episode1.svg",
+-      "bytes": 105753,
+-      "sha256": "ebf559fcc10ef512e81024e1c147f51441075c299e6a9f3c8981ae6ad47c05e6",
++      "bytes": 104322,
++      "sha256": "d222ab0507cd3fb120741c99037ed1b44268664a9c9c658370de98268a7aae21",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -378,14 +378,14 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/kuka_success_verified_final_env0_episode1.svg",
+-      "bytes": 62196,
+-      "sha256": "4980ac4438986fb5a808601de6175a18b8139f20feb540ca03073344d292630a",
++      "bytes": 61564,
++      "sha256": "cfffceaef6d5f5f179712a676179fc906ba39ce380571841680d3c5ed1235340",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/mask_vs_continuous.pdf",
+       "bytes": 36245,
+-      "sha256": "7fad7c22f92fc7b7f196fd137157769783c1f739a950e319a900b398f55a2fc7",
++      "sha256": "375e6e75964bd297c5f01704559e6afc34fe10939aaf63de96e86476ca3d4687",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -396,8 +396,8 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/mask_vs_continuous.svg",
+-      "bytes": 38078,
+-      "sha256": "74dc55fe5d0ad9d8e6e9fc758ac105d2c22c3f8828106e25e6790467392a488b",
++      "bytes": 37399,
++      "sha256": "1b7519be3ec066acb9444480c5cc0d180dc77bc01fdd6c83e52da3c12a75be05",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -414,8 +414,8 @@
+     },
+     {
+       "path": "reports/week5_contact/07_FIGURES/performance_paired.svg",
+-      "bytes": 10595,
+-      "sha256": "46e27bd978b022f4ba62ffcca8aadebd4c9ef2266c51d600b13ae0c97ba81db0",
++      "bytes": 10549,
++      "sha256": "5980ec8614c5d5ce28d7561b66378803d986da8c7f1c29162de53991526854ca",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -462,8 +462,8 @@
+     },
+     {
+       "path": "reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md",
+-      "bytes": 1313,
+-      "sha256": "b1b2fcf6e4d3a54be254d44fc0f38aa070e07aec456240a34ffac2609c1f01d0",
++      "bytes": 1413,
++      "sha256": "294b945936d199e830d4d019e140c070d0d0a27d9408d8b64b1a878c2e2c68c3",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+@@ -478,22 +478,28 @@
+       "sha256": "1e463aba09d5b75001fa6bee2ea43e333fe8b95cb6c2d84362c99bc039c0730c",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
++    {
++      "path": "reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json",
++      "bytes": 1277,
++      "sha256": "fb229b4bf45db6e969df794b5fc91399e47182aa707a8ed6fe5a45ffdb3cf249",
++      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
++    },
+     {
+       "path": "reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md",
+-      "bytes": 2434,
+-      "sha256": "eee44a9e7da15b0d279b7bd995b5cdcf875548f782c35b3af54709937438a1b8",
++      "bytes": 2527,
++      "sha256": "64ecb44e54a7904eb78be635a328fd856e133848911dc1c81f8ed1fe3915c3dd",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+       "path": "reports/week5_contact/09_SUBMISSION/RUN_COMMANDS.md",
+-      "bytes": 2824,
+-      "sha256": "d6dc224ae270ce45e78a3dfca651ed534410ec62bd46bc78d94bbc459713a89a",
++      "bytes": 2960,
++      "sha256": "1b9ddb5bfd7a7d8f6c87f4c538efcb5caf82957904b3ae4ba722061c0dd148dc",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     },
+     {
+       "path": "reports/week5_contact/09_SUBMISSION/VALIDATION.json",
+-      "bytes": 245,
+-      "sha256": "790f7b98bcacb4fd0bd614794fff8fbb8e138cd5f87b1a91de45ee3538513884",
++      "bytes": 450,
++      "sha256": "61d746f78d8a287b45699895134abe32eadec08d42b609c9809247ea5bfd1927",
+       "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+     }
+   ],
+@@ -839,7 +845,176 @@
+       "bytes": 884284,
+       "sha256": "ec1828cfed478a076af34e1fe9b7372be70c9e46ac13f58db6554c72b9e3fbb2",
+       "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/analysis.log",
++      "bytes": 13304,
++      "sha256": "a16ec9b008501f9bfd5d0240ff67e75b362c0f580f9de26bb0919bc0097bd1fa",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/created_pr.json",
++      "bytes": 80,
++      "sha256": "8a1bb3ff4cdf21e87c74c9fa6cb6fba2b5fbb741dbde85ff002d58693c0da240",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/delivery_location.json",
++      "bytes": 69,
++      "sha256": "e131ff4ca98625fd1f12a0e941dbcbd86224d683f126bc541fef4454337a135f",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/diff_check.log",
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/diff_check_final.log",
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/encoding_comparison.log",
++      "bytes": 1629,
++      "sha256": "270e1f99df1cf6d7a2ca8f204d258789647d9737999e98775fe501ad1a81d347",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/evidence_audit.log",
++      "bytes": 4205,
++      "sha256": "8f463d3e51d78b7b4b94ef1a0c03e32cd75d257ea6971997ec91ec2b7fdbda30",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/fr3_final_001.log",
++      "bytes": 803093,
++      "sha256": "796e41da3b957659a158077029bf393c48f90062199fd5e5c5b92ca593ec4796",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/fr3_pairs_001.log",
++      "bytes": 805921,
++      "sha256": "81a8c898a271953e850126f2f167fa63a179d0a261ae3a1591e60552f42e6119",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/fr3_pairs_002.log",
++      "bytes": 805921,
++      "sha256": "99d42ba04cd7d7219601e554f4f88897b179f08a983b5d50534eae1486b9c337",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_benchmark_final.log",
++      "bytes": 20772,
++      "sha256": "c6a4da0f36ed968fc453bbd1ecc6d2e734a9629e0af54ce43bec11ec3a3f9c0f",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_benchmark_matched_final.log",
++      "bytes": 20425,
++      "sha256": "1c752319b6dc4e6def54e7d7cc0a3b3bf13510bf4358d9f826e9efa10402abef",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_benchmark_telemetry_final.log",
++      "bytes": 20899,
++      "sha256": "f9bede608a26cb35b3ea3ce0fc7e9a80641831a40957f0d8862f5cd5a06cb0b8",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_benchmark_verified_final.log",
++      "bytes": 21374,
++      "sha256": "07cfed095f6ccdc951bfc271d9d30b5dd17832e619384ffcfff6f1002154b848",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_fault_final.log",
++      "bytes": 19137,
++      "sha256": "bacdd734017435ec2d2d2a123bdbc9b6266ce2bff3fab30896448995cfe01a52",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_frozen_final.log",
++      "bytes": 18901,
++      "sha256": "d6e66a487e8fcb31f839cdc82bd1d50500f8de8a5b499a1d6e94397849f2df2a",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_insertion_fault_final.log",
++      "bytes": 20039,
++      "sha256": "fa0fd4af8b66bf78369fd243d2e40e66281a1d35cfb3ca1e228b072a1ce8791e",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_mask_frozen_final.log",
++      "bytes": 21779,
++      "sha256": "504c57b3c7444b1997784f35f1a09fff20f91084c91bdc585fd56fb6e18e0d67",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_repeat_final.log",
++      "bytes": 24450,
++      "sha256": "2549034014400c93bba42708da6ed650dafe4af52d135613be3a58527cb46492",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_smoke.log",
++      "bytes": 19515,
++      "sha256": "e80b2e81ab37112d2da2bb1ea13793c4854c89a5ad9da0abb90482f42dc1d554",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_success.mp4",
++      "bytes": 1266318,
++      "sha256": "ba56e1eaf0a13958b0818912dbad69deca944a9a4df0538df1f4094ffcd05777",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/kuka_success_verified_final.log",
++      "bytes": 19827,
++      "sha256": "3e444aa5c065ee03111e898e58119250a3b4ab814b690f61a6a6d25662c29f03",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/leakcheck.log",
++      "bytes": 18,
++      "sha256": "755161b416b4dd6ee9b119db8c4465ab2c0aacdc9aaaf83814bde2221de0b096",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/matched_suite_processes.json",
++      "bytes": 2055,
++      "sha256": "bc29dfa4fee626d87762eb8fda02ce76228b3d9d3543bff2a75f0050477e155b",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/origin_smoke.log",
++      "bytes": 1075,
++      "sha256": "a17779b5f1a60553987d97c35b3db6d132e7de1bd9077bac8021bcd64b4c6f46",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/pr_view.json",
++      "bytes": 494,
++      "sha256": "c937e6736dda8e7e041c652cc28e188c86ab92e45b94f88bb9bd99165d3eccb2",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/suite_processes.json",
++      "bytes": 2585,
++      "sha256": "364b0dbe82f6a928fbc3bae926bb82c2f8380ae591c45b37d33ddf4e3950f7d9",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
++    },
++    {
++      "path": "play2perfect/runs/week5/verified_benchmark_process.json",
++      "bytes": 605,
++      "sha256": "b6f1c01d1c7f4c3c2d217eb0e1869f2ec0b9472162467386ec850e5679f545bd",
++      "scope": "LOCAL_RAW_NOT_IN_GIT"
+     }
+   ],
+-  "note": "Manifest excludes its own hash. Source dependencies, full USD cache, weights and environments are not delivered in Git."
++  "note": "Manifest excludes its own hash. Source dependencies, full USD cache, weights and environments are not delivered in Git.",
++  "pr_url": "https://github.com/Hengos11/DexManip/pull/10"
+ }
+\ No newline at end of file
+-- 
+2.53.0.windows.2
+

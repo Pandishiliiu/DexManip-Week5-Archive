@@ -1,0 +1,1272 @@
+From 32e82c3aed1fef61cc6df44d1169a9d43d25ed64 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:44:05 +0800
+Subject: [PATCH 01/14] feat: integrate pair-specific contact features and
+ stage-gated reward consumption
+
+---
+ play2perfect/evaluation/contact_pairs.py      | 109 ++++++++
+ .../evaluation/fr3_contact_adapter.py         | 158 ++++++++++++
+ .../evaluation/support_residual/eval_loads.py |  58 +++++
+ .../evaluation/support_residual/overload.py   |  32 +++
+ .../evaluation/support_residual/policy.py     |   3 +
+ .../evaluation/support_residual/ppo.py        |  53 +++-
+ .../evaluation/support_residual/run.py        |  27 +-
+ .../precise_assembly/precise_assembly_env.py  |   2 +
+ .../precise_assembly/spring_socket_env.py     |  98 +++++++-
+ play2perfect/scripts/run_week5_contact.py     | 233 ++++++++++++++++++
+ play2perfect/scripts/run_week5_fr3.py         |  41 +++
+ play2perfect/tests/test_contact_pairs.py      |  96 ++++++++
+ play2perfect/tests/test_r2_overload.py        |  87 +++++++
+ 13 files changed, 977 insertions(+), 20 deletions(-)
+ create mode 100644 play2perfect/evaluation/contact_pairs.py
+ create mode 100644 play2perfect/evaluation/fr3_contact_adapter.py
+ create mode 100644 play2perfect/evaluation/support_residual/eval_loads.py
+ create mode 100644 play2perfect/evaluation/support_residual/overload.py
+ create mode 100644 play2perfect/scripts/run_week5_contact.py
+ create mode 100644 play2perfect/scripts/run_week5_fr3.py
+ create mode 100644 play2perfect/tests/test_contact_pairs.py
+ create mode 100644 play2perfect/tests/test_r2_overload.py
+
+diff --git a/play2perfect/evaluation/contact_pairs.py b/play2perfect/evaluation/contact_pairs.py
+new file mode 100644
+index 0000000..87f704e
+--- /dev/null
++++ b/play2perfect/evaluation/contact_pairs.py
+@@ -0,0 +1,109 @@
++"""Pair identity and vector adapter over the Week 4 contact cache.
++
++Normal vector resultants only, in world N. No friction, wrench or contact
++position is implied. Fixed pair/finger loops never iterate over environments.
++"""
++from dataclasses import dataclass
++
++import torch
++
++from evaluation.contact_features import ContactFeatureBuffer, ContactFeatureConfig
++
++PAIR_IDS = ("right_hand_peg", "left_hand_socket", "peg_socket")
++
++
++@dataclass(frozen=True)
++class PairSpec:
++    pair_id: str
++    measured_body: str
++    filtered_body: str
++    hand_side: str | None = None
++    fingers: int = 5
++
++    def __post_init__(self):
++        if self.pair_id not in PAIR_IDS or self.fingers not in (1, 5):
++            raise ValueError("Explicit supported pair and 1 or 5 channels required")
++        if not self.measured_body or not self.filtered_body:
++            raise ValueError("Pair identity needs measured and filtered rigid bodies")
++
++
++class ContactPairBuffer:
++    """Each pair exposes the existing (N,1,5) scalar contract plus force_w.
++
++    Unconfigured channels stay invalid, independently of other pairs. The
++    peg/socket channel occupies finger slot 0; slots 1..4 are unconfigured.
++    sample_time is acquisition time, consume_time is the consumer's sim time.
++    """
++    def __init__(self, num_envs, specs, *, device="cpu", timeout_s=.1,
++                 scene_version="unknown", robot_id="unknown", support_mode="unknown"):
++        specs = tuple(specs)
++        if len({s.pair_id for s in specs}) != len(specs):
++            raise ValueError("Duplicate pair identity")
++        self.specs = {s.pair_id: s for s in specs}
++        self.caches = {p: ContactFeatureBuffer(num_envs, device=device,
++            cfg=ContactFeatureConfig(stale_timeout_s=timeout_s)) for p in PAIR_IDS}
++        self.force_w = {p: torch.zeros(num_envs, 1, 5, 3, device=device) for p in PAIR_IDS}
++        self.configured = {}
++        for pair, cache in self.caches.items():
++            mask = torch.zeros_like(cache.valid)
++            if pair in self.specs:
++                mask[..., :self.specs[pair].fingers] = True
++            self.configured[pair] = mask
++        self.metadata = dict(scene_version=scene_version, robot_id=robot_id, support_mode=support_mode)
++
++    def update(self, pair_id, force_w, sample_time, *, present=None, sampled=None,
++               sample_episode_id=None, measured_body=None, filtered_body=None):
++        cache = self.caches[pair_id]
++        if force_w.shape != (*cache.shape, 3) or force_w.dtype != torch.float32:
++            raise ValueError("force_w must be float32 (N,1,5,3)")
++        spec = self.specs.get(pair_id)
++        identity_ok = (spec is not None and measured_body == spec.measured_body
++                       and filtered_body == spec.filtered_body)
++        present = torch.ones_like(cache.valid) if present is None else present
++        present = present & self.configured[pair_id] & identity_ok
++        sampled = torch.ones_like(cache.valid) if sampled is None else sampled
++        previous_time = cache.last_update_s.clone()
++        previous_clock = cache._clock_s.clone()
++        cache.update(torch.linalg.vector_norm(force_w, dim=-1), sample_time,
++                     present=present, sampled=sampled, sample_episode_id=sample_episode_id)
++        current = torch.ones_like(cache.valid)
++        if sample_episode_id is not None:
++            current = (sample_episode_id == cache.episode_id)[:, None, None]
++        now = torch.as_tensor(sample_time, device=force_w.device, dtype=torch.float64)
++        accepted = (sampled & present & current & torch.isfinite(force_w).all(-1)
++                    & torch.isfinite(now) & (now >= previous_time) & (now >= previous_clock))
++        self.force_w[pair_id].copy_(torch.where(accepted[..., None], force_w,
++                                               self.force_w[pair_id]))
++
++    def consume(self, pair_id, consume_time):
++        cache = self.caches[pair_id]
++        cache.advance(consume_time)
++        out = cache.snapshot()
++        spec = self.specs.get(pair_id)
++        out.update(self.metadata)
++        out.update(contact_pair_id=pair_id, hand_side=spec.hand_side if spec else None,
++                   finger_id=("thumb", "index", "middle", "ring", "pinky") if spec and spec.fingers == 5 else None,
++                   measured_body=spec.measured_body if spec else None,
++                   filtered_body=spec.filtered_body if spec else None,
++                   force_frame="world", force_units="N", friction_w=None, torque_w=None)
++        out.update(force_w=torch.where(cache.valid[..., None], self.force_w[pair_id], 0.),
++                   force_valid=cache.valid.clone(), direction_valid=cache.valid.clone(),
++                   contact_valid=cache.valid.clone(), configured=self.configured[pair_id].clone(),
++                   sample_time=cache.last_update_s.clone(),
++                   consume_time=torch.as_tensor(consume_time, device=cache.valid.device).clone(),
++                   env_id=torch.arange(len(cache.episode_id), device=cache.valid.device),
++                   contact_pos=None, contact_pos_valid=torch.zeros_like(cache.valid))
++        return out
++
++    def reset(self, env_ids):
++        for pair, cache in self.caches.items():
++            cache.reset(env_ids)
++            self.force_w[pair][env_ids] = 0.
++
++    def normalized(self, pair_id, consume_time, *, reference_n=10.):
++        """Fixed diagnostic scale: clip(log1p(N)/log1p(10 N),0,1)."""
++        import math
++        if not math.isfinite(reference_n) or reference_n <= 0:
++            raise ValueError("reference_n must be finite positive")
++        s = self.consume(pair_id, consume_time)
++        return torch.log1p(s["contact_value"]).div(math.log1p(reference_n)).clamp(0, 1)
+diff --git a/play2perfect/evaluation/fr3_contact_adapter.py b/play2perfect/evaluation/fr3_contact_adapter.py
+new file mode 100644
+index 0000000..3f82de6
+--- /dev/null
++++ b/play2perfect/evaluation/fr3_contact_adapter.py
+@@ -0,0 +1,158 @@
++"""Adapter for the unmerged FR3 desktop runner, without copying its feature branch.
++
++The upstream peg diagnostic provides measured-on-peg filtered normal vectors.
++A socket sensor adds five left distal-body filters. Runtime USD bodies and
++the upstream URDF must agree; names are never inferred from the robot model.
++"""
++import json
++import xml.etree.ElementTree as ET
++
++import torch
++
++from evaluation.contact_features import FINGERS
++from evaluation.contact_pairs import ContactPairBuffer, PairSpec
++from evaluation.support_residual.overload import overload_sample
++
++
++def diagnostic_class(upstream_class):
++    class PairDiagnostic(upstream_class):
++        inject_faults = False
++        def __init__(self, stage, model, output):
++            super().__init__(stage, model, output)
++            from pxr import UsdPhysics
++            from pxr import PhysxSchema
++            from isaaclab.sensors import ContactSensor, ContactSensorCfg
++            bodies = {str(p.GetPath()) for p in stage.Traverse() if p.HasAPI(UsdPhysics.RigidBodyAPI)}
++            urdf = ET.parse(model).getroot()
++            links = {l.get("name") for l in urdf.findall("link")
++                     if l.find("collision") is not None}
++            self.distal = {}
++            self.groups = {}
++            for side in ("right", "left"):
++                selected = []
++                for finger in FINGERS:
++                    matches = [n for n in links if n.startswith(side+"_")
++                               and n == f"{side}_{finger}_DP" and "/World/Robot/"+n in bodies]
++                    if len(matches) != 1:
++                        raise RuntimeError(f"URDF/USD distal-body mismatch: {side} {finger}: {matches}")
++                    selected.append("/World/Robot/"+matches[0])
++                self.distal[side] = selected
++                self.groups[side] = []
++                for distal in selected:
++                    descendants = {distal.rsplit("/",1)[-1]}
++                    while True:
++                        added = {j.find("child").get("link") for j in urdf.findall("joint")
++                                 if j.find("parent").get("link") in descendants} - descendants
++                        if not added:
++                            break
++                        descendants |= added
++                    self.groups[side].append(sorted("/World/Robot/"+n for n in descendants
++                        if n in links and "/World/Robot/"+n in bodies))
++            left_filters = [path for group in self.groups["left"] for path in group]
++            socket_prim = stage.GetPrimAtPath(self.description["socket_body"])
++            PhysxSchema.PhysxContactReportAPI.Apply(socket_prim).CreateThresholdAttr(0.)
++            self.left_sensor = ContactSensor(ContactSensorCfg(
++                prim_path=self.description["socket_body"],
++                filter_prim_paths_expr=left_filters, update_period=0., history_length=0))
++            self.right_indices = [[self.links.index(p.rsplit("/",1)[-1]) for p in group]
++                                  for group in self.groups["right"]]
++            self.left_indices = [[left_filters.index(p) for p in group] for group in self.groups["left"]]
++            self.pairs = None
++            self.pair_stream = (output/"contact_pairs.jsonl").open("w",encoding="utf8")
++            self.phase = "unassigned"
++            self.reset_count = -1
++            self.description["pair_adapter"] = dict(
++                right_hand_peg=dict(measured_body=self.description["peg_body"], filter_groups=self.groups["right"]),
++                left_hand_socket=dict(measured_body=self.description["socket_body"],filter_groups=self.groups["left"]),
++                peg_socket=dict(measured_body=self.description["peg_body"],filter=self.description["socket_body"]),
++                force_scope="world normal vector resultant [N]; not normal+friction wrench",
++                stage_source="exact phase from upstream runner; no replacement state machine",
++                reward_scope="diagnostic invocation of existing R2 overload function; no FR3 PPO actor",
++                control_scope="peg/socket validity also gates upstream previous-substep load transfer")
++
++        def reset(self):
++            super().reset()
++            self.left_sensor.reset()
++            self.reset_count += 1
++            if self.pairs is not None:
++                self.pairs.reset([0])
++
++        def sample(self, dt, episode, time_s, peg):
++            summary = super().sample(dt, episode, time_s, peg)
++            self.left_sensor.update(dt, force_recompute=True)
++            normal = self.sensor.data.force_matrix_w
++            left = self.left_sensor.data.force_matrix_w
++            if normal is None:
++                raise RuntimeError("Upstream peg contact matrix missing")
++            if self.pairs is None:
++                self.pairs = ContactPairBuffer(1, [
++                    PairSpec("right_hand_peg",self.description["peg_body"],";".join(p for g in self.groups["right"] for p in g),"right"),
++                    PairSpec("left_hand_socket",self.description["socket_body"],";".join(p for g in self.groups["left"] for p in g),"left"),
++                    PairSpec("peg_socket",self.description["peg_body"],self.description["socket_body"],fingers=1)],
++                    device=normal.device,scene_version="upstream-week5-desktop",robot_id="dual-fr3-native-wave",
++                    support_mode="recorded separately in effective_config.json")
++            forces = {"right_hand_peg":torch.stack([normal[:,:,ids,:].sum(2) for ids in self.right_indices],dim=2),
++                      "peg_socket":torch.zeros(1,1,5,3,device=normal.device),
++                      "left_hand_socket":torch.zeros(1,1,5,3,device=normal.device) if left is None else
++                          torch.stack([left[:,:,ids,:].sum(2) for ids in self.left_indices],dim=2)}
++            forces["peg_socket"][:,:,0] = normal[:,:,-1]
++            row = dict(episode_id=episode,sim_time=time_s,physics_step=round(time_s/dt),
++                control_step=(round(time_s/dt)+1)//2,stage=self.phase,source="REAL_FR3_GPU_PHYSICS",pairs={})
++            for pair, raw in forces.items():
++                spec = self.pairs.specs[pair]
++                original_raw = raw.clone()
++                available = torch.ones(1,1,5,dtype=torch.bool,device=normal.device)
++                sampled = torch.ones_like(available)
++                fault = "none"
++                if pair == "left_hand_socket" and left is None:
++                    available[:] = False
++                if self.inject_faults:
++                    if pair == "right_hand_peg" and 2. <= time_s < 2.1:
++                        available[0,0,1] = False; fault = "single_channel_missing"
++                    if pair == "left_hand_socket" and 3. <= time_s < 3.1:
++                        available[:] = False; fault = "pair_missing"
++                    if pair == "right_hand_peg" and 4. <= time_s < 4.3:
++                        sampled[0,0,0] = False; fault = "stale_injection"
++                    if pair == "left_hand_socket" and 5. <= time_s < 5.1:
++                        raw = raw.clone(); raw[0,0,0,0] = torch.nan; fault = "nonfinite"
++                # Cache clock is globally monotone, although upstream episode time resets.
++                now = episode*1000.+time_s
++                self.pairs.update(pair,raw,now,present=available,sampled=sampled,
++                    measured_body=spec.measured_body,filtered_body=spec.filtered_body)
++                sample = self.pairs.consume(pair,now)
++                row["pairs"][pair] = {k:json_value(v) for k,v in sample.items()}
++                row["pairs"][pair]["raw_sensor_force_w"] = json_value(original_raw)
++                row["pairs"][pair]["producer_input_force_w"] = json_value(raw)
++                row["pairs"][pair]["fault"] = fault
++                row["pairs"][pair]["normalized_value"] = json_value(self.pairs.normalized(pair,now))
++            sample = self.pairs.consume("peg_socket",episode*1000.+time_s)
++            # Same live socket orientation and insertion axis as upstream task_geometry.
++            from isaaclab.utils.math import quat_apply
++            # USD transforms may be stale under Fabric; use live PhysX transforms.
++            socket_view = self.left_sensor.body_physx_view.get_transforms()
++            quat_xyzw = socket_view[:,3:7]
++            quat = quat_xyzw[:,[3,0,1,2]]
++            axis = quat_apply(quat, normal.new_tensor([[0.,0.,-1.]]))
++            direction = torch.isfinite(axis).all(-1) & ((axis.norm(dim=-1)-1).abs()<1e-4)
++            stage = torch.full((1,),1 if self.phase in ("insert","insert_hold") else 0,device=normal.device)
++            excess, eligible = overload_sample(stage,1,sample["force_w"][:,0,0],axis,direction,
++                normal.new_tensor([10.,5.]),force_valid=sample["force_valid"][:,0,0],
++                data_fresh=sample["age_s"][:,0,0]<=.1,correct_contact_pair=sample["configured"][:,0,0])
++            row.update(overload_eligible=json_value(eligible),overload_excess=json_value(excess),
++                overload_reward_diagnostic=json_value(-excess),insertion_axis_w=json_value(axis),
++                direction_valid=json_value(direction),fr3_task_reward=None,
++                reward_branch="existing_R2_function_diagnostic_only")
++            self.pair_stream.write(json.dumps(row,allow_nan=False)+"\n")
++            if round(time_s/dt)%120==0:self.pair_stream.flush()
++            summary["valid"] = summary["valid"] and bool(sample["force_valid"][0,0,0])
++            return summary
++
++        def close(self):
++            self.pair_stream.close()
++            super().close()
++    return PairDiagnostic
++
++
++def json_value(v):
++    from evaluation.episode_reporting import json_values
++    return json_values(v.detach().cpu().tolist()) if torch.is_tensor(v) else v
+diff --git a/play2perfect/evaluation/support_residual/eval_loads.py b/play2perfect/evaluation/support_residual/eval_loads.py
+new file mode 100644
+index 0000000..f6f842d
+--- /dev/null
++++ b/play2perfect/evaluation/support_residual/eval_loads.py
+@@ -0,0 +1,58 @@
++"""Collect final insertion forces with the fixed-start evaluator."""
++import torch
++
++from evaluation.support_residual import run
++
++evaluate = run.evaluate_episode
++
++
++def evaluate_with_loads(env, base, controller, learner, entry, args, protocol, **callbacks):
++    from isaaclab.utils.math import quat_apply
++
++    final_stage = []
++    forces = []
++    axes = []
++    validity = []
++    insertion_axis = torch.tensor([env._pih_problem.insertion_direction], device=env.device)
++    insertion_axis = insertion_axis / insertion_axis.norm(dim=1, keepdim=True)
++
++    def before_step():
++        final_stage.append((env._successes[0] == env._num_insertion_goals - 1).clone())
++
++    def capture_step(step, done):
++        pairs = getattr(env, "contact_pairs", None)
++        if pairs is None:
++            forces.append(torch.full((3,), torch.nan, device=env.device))
++            validity.append(torch.tensor(False, device=env.device))
++        else:
++            sample = pairs.consume("peg_socket", env._sim_step_counter * env.physics_dt)
++            forces.append(sample["force_w"][0, 0, 0].clone())
++            validity.append(sample["force_valid"][0, 0, 0].clone())
++        axes.append(quat_apply(env.hole.data.root_quat_w[:1], insertion_axis)[0])
++
++    row = evaluate(env, base, controller, learner, entry, args, protocol,
++                   before_step=before_step, on_step=capture_step, **callbacks)
++    stage = torch.stack(final_stage)
++    force = torch.stack(forces)
++    axis = torch.stack(axes)
++    valid_source = torch.stack(validity)
++    axis_valid = torch.isfinite(axis).all(-1) & ((axis.norm(dim=-1) - 1).abs() < 1e-4)
++    lateral = force - (force * axis).sum(dim=1, keepdim=True) * axis
++    row["final_insertion_steps"] = int(stage.sum())
++    row["final_insertion_load"] = {}
++    for name, vectors, limit in (("peg_socket", force, 10.0), ("peg_socket_lateral", lateral, 5.0)):
++        load = vectors.norm(dim=1)
++        usable = valid_source & (axis_valid if name.endswith("lateral") else True)
++        valid = load[stage & usable & torch.isfinite(load)]
++        row["final_insertion_load"][name] = {
++            "limit_n": limit, "valid_steps": len(valid),
++            "peak_n": valid.max().item() if len(valid) else None,
++            "overload_steps": int((valid > limit).sum()),
++            "excess_n_s": (valid - limit).clamp_min(0).sum().item() * env.step_dt if len(valid) else None,
++        }
++    return row
++
++
++if __name__ == "__main__":
++    run.evaluate_episode = evaluate_with_loads
++    run.main()
+diff --git a/play2perfect/evaluation/support_residual/overload.py b/play2perfect/evaluation/support_residual/overload.py
+new file mode 100644
+index 0000000..a6dcdff
+--- /dev/null
++++ b/play2perfect/evaluation/support_residual/overload.py
+@@ -0,0 +1,32 @@
++"""Stage-gated overload costs for the tight insertion support task."""
++
++import torch
++
++
++OVERLOAD_TERMS = ("peg_socket", "peg_socket_lateral")
++
++
++def overload_sample(stage, final_stage, socket_force_w, insertion_axis_w, direction_valid, limits_n,
++                    *, force_valid=None, data_fresh=None, correct_contact_pair=None):
++    """Return relative excess above each limit and the corresponding eligibility."""
++    inserting = stage == final_stage
++    socket_load = socket_force_w.norm(dim=1)
++    # Finite fill values cannot establish sensor availability. Missing metadata
++    # fails closed; a real, fresh zero force remains eligible with zero excess.
++    disabled = torch.zeros_like(inserting)
++    socket_valid = (torch.isfinite(socket_load)
++                    & (disabled if force_valid is None else force_valid)
++                    & (disabled if data_fresh is None else data_fresh)
++                    & (disabled if correct_contact_pair is None else correct_contact_pair))
++    axis_valid = (torch.isfinite(insertion_axis_w).all(dim=1)
++                  & ((insertion_axis_w.norm(dim=1) - 1.).abs() < 1e-4))
++    axial_force = (socket_force_w * insertion_axis_w).sum(dim=1, keepdim=True)
++    lateral_load = (socket_force_w - axial_force * insertion_axis_w).norm(dim=1)
++
++    eligible = torch.stack((
++        inserting & socket_valid,
++        inserting & socket_valid & direction_valid & axis_valid & torch.isfinite(lateral_load),
++    ), dim=1)
++    loads = torch.stack((socket_load, lateral_load), dim=1)
++    excess = (loads / limits_n - 1.0).clamp_min(0.0)
++    return torch.where(eligible, excess, 0.0), eligible
+diff --git a/play2perfect/evaluation/support_residual/policy.py b/play2perfect/evaluation/support_residual/policy.py
+index c861660..c73b2c3 100644
+--- a/play2perfect/evaluation/support_residual/policy.py
++++ b/play2perfect/evaluation/support_residual/policy.py
+@@ -52,6 +52,9 @@ class ReferenceController:
+     def active_mask(self, observation):
+         valid = torch.isfinite(observation).all(dim=-1)
+         if self.env.track_peg_contact:
++            if hasattr(self.env, "contact_pairs"):
++                sample = self.env.contact_pairs.consume("peg_socket", self.env._sim_step_counter * self.env.physics_dt)
++                valid &= sample["force_valid"][:, 0, 0]
+             before_withdrawal = self.env._successes < self.env.env_max_goals
+             return valid & self.env.contact_seen & self.env.contact_sample_valid & before_withdrawal
+         return valid
+diff --git a/play2perfect/evaluation/support_residual/ppo.py b/play2perfect/evaluation/support_residual/ppo.py
+index 82cef78..4bfeca5 100644
+--- a/play2perfect/evaluation/support_residual/ppo.py
++++ b/play2perfect/evaluation/support_residual/ppo.py
+@@ -6,6 +6,7 @@ import time
+ import torch
+ 
+ from .policy import LIMIT_M, RESIDUAL_OBS_SIZE, ResidualPolicy
++from .overload import OVERLOAD_TERMS
+ 
+ HORIZON = 32
+ GAMMA = 0.99
+@@ -53,7 +54,7 @@ def optimize(model, optimizer, samples, generator, active=None):
+     return torch.stack(stats).mean(0).tolist()
+ 
+ 
+-def step_env(base, observation, support, smoothness_weight, pose_weight, reward_scale, active):
++def step_env(base, observation, support, smoothness_weight, pose_weight, reward_scale, active, overload=None):
+     smoothness_reward = 0.0
+     if smoothness_weight:
+         # Measure the limited reference movement for this step before any reset.
+@@ -73,8 +74,16 @@ def step_env(base, observation, support, smoothness_weight, pose_weight, reward_
+     components = torch.stack((
+         insertion_reward, pose_reward, torch.zeros_like(insertion_reward) + smoothness_reward,
+     ), dim=-1)
++    eligible = None
++    if overload:
++        # active is sampled before the action. A first contact during this step
++        # can enable the next command, but cannot be attributed to this one.
++        eligible = infos["overload_eligible"].to(components.device) & active[:, None]
++        excess = torch.where(eligible, infos["overload_excess"].to(components.device), 0.0)
++        penalty = -reward_scale * overload["weight"] * excess
++        components = torch.cat((components, penalty), dim=1)
+     base.clear_done(done)
+-    return base.observation(obs, wrapped=True), components, done
++    return base.observation(obs, wrapped=True), components, done, eligible
+ 
+ 
+ def train(env, base, reference, args, output, started, log, save):
+@@ -101,6 +110,8 @@ def train(env, base, reference, args, output, started, log, save):
+             raise ValueError("Resume requires the same smoothness weight")
+         if checkpoint.get("pose_weight", 0.0) != args.pose_weight:
+             raise ValueError("Resume requires the same relative socket pose reward weight")
++        if checkpoint.get("overload") != args.overload:
++            raise ValueError("Resume requires the same overload settings (use --overload-weight 0 for legacy R2)")
+         if checkpoint["model_args"]["obs_size"] != RESIDUAL_OBS_SIZE:
+             raise ValueError(f"Start a new training run for the {RESIDUAL_OBS_SIZE}-feature residual observation")
+         if (checkpoint["model_args"], checkpoint["seed"], checkpoint["num_envs"]) != (
+@@ -120,6 +131,7 @@ def train(env, base, reference, args, output, started, log, save):
+     def checkpoint():
+         elapsed = elapsed_before + time.perf_counter() - started
+         payload = {
++            "overload": args.overload,
+             "model_args": model_args, "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+             "reward_profile": args.reward_profile, "smoothness_weight": args.smoothness_weight,
+             "pose_weight": args.pose_weight, "reward_scale": args.reward_scale, "track_peg_contact": True,
+@@ -132,6 +144,8 @@ def train(env, base, reference, args, output, started, log, save):
+     while time.perf_counter() < deadline - 30 and (args.train_transitions is None or steps < args.train_transitions):
+         rollout_obs, rollout_latent, log_probs, values, rewards, dones = [], [], [], [], [], []
+         active_steps, reward_parts, missing_steps, no_contact_ends = [], [], [], []
++        overload_gates, overload_stages = [], []
++        finger_values, finger_valid = [], []
+         with torch.no_grad():
+             for _ in range(HORIZON):
+                 if time.perf_counter() >= deadline - 30:
+@@ -145,11 +159,16 @@ def train(env, base, reference, args, output, started, log, save):
+                 latent, log_prob, value = model.sample(residual_obs, generator)
+                 active_steps.append(active)
+                 reference.command(LIMIT_M * latent.tanh(), active)
+-                observation, components, done = step_env(
++                observation, components, done, eligible = step_env(
+                     base, observation, reference.support, args.smoothness_weight, args.pose_weight,
+-                    args.reward_scale, active,
++                    args.reward_scale, active, args.overload,
+                 )
+                 reward_parts.append(components)
++                if args.overload:
++                    overload_gates.append(eligible)
++                    overload_stages.append(env.extras["overload_stage"])
++                    finger_values.append(env.extras["finger_value_env0"])
++                    finger_valid.append(env.extras["finger_valid_env0"])
+                 missing_steps.append(~valid_obs | ~env.extras["socket_contact_sample_valid"])
+                 no_contact_ends.append(done & ~env.extras["socket_contact_seen"])
+                 rollout_obs.append(residual_obs)
+@@ -173,12 +192,29 @@ def train(env, base, reference, args, output, started, log, save):
+         )
+         steps += len(values) * env.num_envs
+         update += 1
+-        insertion, pose, smoothness = torch.cat(reward_parts).mean(dim=0).tolist()
++        names = ["insertion", "pose", "smoothness"]
++        overload_log = {}
++        if args.overload:
++            names.extend(f"{name}_overload" for name in OVERLOAD_TERMS)
++            gates = torch.stack(overload_gates)
++            stage = torch.stack(overload_stages)
++            eligible_counts = gates.sum(dim=(0, 1)).tolist()
++            overload_log["eligible_env_steps"] = dict(zip(OVERLOAD_TERMS, eligible_counts))
++            # One env's aligned time series per rollout; reduce the full batch above.
++            sample = torch.stack(reward_parts)[:, 0].T.tolist()
++            overload_log["reward_trace_env0"] = {
++                "stage": stage[:, 0].tolist(), "done": torch.stack(dones)[:, 0].tolist(),
++                "residual_active": torch.stack(active_steps)[:, 0].tolist(),
++                "finger_peg": {"contact_value": torch.stack(finger_values).tolist(),
++                               "valid": torch.stack(finger_valid).tolist()},
++                "eligible": dict(zip(OVERLOAD_TERMS, gates[:, 0].T.tolist())),
++                "reward": dict(zip(names, sample)),
++            }
++        means = torch.cat(reward_parts).mean(dim=0).tolist()
+         log({
+             "update": update, "transitions": steps, "actor_loss": actor_loss, "value_loss": value_loss,
+-            "insertion_reward_per_control_step": insertion,
+-            "pose_reward_per_control_step": pose,
+-            "smoothness_reward_per_control_step": smoothness,
++            **{f"{name}_reward_per_control_step": value for name, value in zip(names, means)},
++            **overload_log,
+             "residual_active_fraction": torch.cat(active_steps).float().mean().item(),
+             "missing_sample_steps": torch.cat(missing_steps).sum().item(),
+             "episodes_ended_without_contact": torch.cat(no_contact_ends).sum().item(),
+@@ -193,6 +229,7 @@ def train(env, base, reference, args, output, started, log, save):
+         (value - start_actor[name]).abs().max().item() for name, value in model.actor.state_dict().items()
+     )
+     return {
++        "overload": args.overload,
+         "reward_profile": args.reward_profile, "smoothness_weight": args.smoothness_weight,
+         "pose_weight": args.pose_weight, "reward_scale": args.reward_scale,
+         "requested_gpu_hours": args.gpu_hours, "requested_transitions": args.train_transitions,
+diff --git a/play2perfect/evaluation/support_residual/run.py b/play2perfect/evaluation/support_residual/run.py
+index cfdcb84..c8d1ee1 100644
+--- a/play2perfect/evaluation/support_residual/run.py
++++ b/play2perfect/evaluation/support_residual/run.py
+@@ -39,7 +39,8 @@ def release_data(directory):
+     return manifest, read_json(directory / "protocol.json")
+ 
+ 
+-def configure(args, dynamic, protocol, *, num_envs, seed=None, enable_retract=True, track_peg_contact=False):
++def configure(args, dynamic, protocol, *, num_envs, seed=None, enable_retract=True, track_peg_contact=False,
++              overload_limits_n=None):
+     from evaluation.eval_isaacsim import _apply_env_overrides, _instantiate_env, _load_env_cfg
+     from .policy import LIMIT_M, SPEED_M_S
+ 
+@@ -65,7 +66,10 @@ def configure(args, dynamic, protocol, *, num_envs, seed=None, enable_retract=Tr
+         cfg.socket_support.allow_reference_commands = True
+         cfg.socket_support.reference_xy_limit_m = LIMIT_M
+         cfg.socket_support.reference_xy_speed_limit_m_s = SPEED_M_S
+-    env = _instantiate_env(task, cfg, **({"track_peg_contact": True} if track_peg_contact else {}))
++    sensor_options = {"track_peg_contact": True} if track_peg_contact else {}
++    if overload_limits_n is not None:
++        sensor_options["overload_limits_n"] = overload_limits_n
++    env = _instantiate_env(task, cfg, **sensor_options)
+     if not (
+         env.cfg.termination.force_consecutive_near_goal_steps
+         and env.cfg.termination.success_steps == criteria["success_steps"]
+@@ -319,8 +323,10 @@ def runtime(args):
+         track_peg_contact = args.mode == "train" or (args.mode == "eval" and args.condition == ZERO)
+         if args.mode == "eval" and args.condition == LEARNED:
+             learner, track_peg_contact = load_residual_policy(args.residual, base_id, manifest["protocol_sha256"])
++        overload = args.overload if args.mode == "train" else None
+         env, task = configure(args, dynamic, protocol, num_envs=num_envs, seed=seed,
+-                              enable_retract=enable_retract, track_peg_contact=track_peg_contact)
++                              enable_retract=enable_retract, track_peg_contact=track_peg_contact,
++                              overload_limits_n=overload["limits_n"] if overload else None)
+         if learner is not None:
+             learner.to(env.device)
+         base = create_base(env, task, args.base)
+@@ -336,6 +342,7 @@ def runtime(args):
+             if not enable_retract:
+                 common["criteria"]["definition"] = "all_insertion_subgoals"
+             common["training_plan"] = {
++                "overload": overload,
+                 "reward_profile": args.reward_profile, "smoothness_weight": args.smoothness_weight,
+                 "pose_weight": args.pose_weight, "reward_scale": args.reward_scale,
+                 "requested_gpu_hours": args.gpu_hours, "requested_transitions": args.train_transitions,
+@@ -400,13 +407,18 @@ def parser():
+         else:
+             command.add_argument("--gate", type=Path, required=True)
+             command.add_argument("--reward-profile", choices=("R1", "R2"), default="R1",
+-                                 help="R1 uses terminal insertion success. R2 also rewards socket pose recovery and penalizes reference motion.")
++                                 help="R2 adds socket pose recovery, reference motion cost and stage-specific contact overload.")
+             command.add_argument("--reward-scale", type=float, default=1000.0,
+                                  help="Multiply every residual PPO reward term by this factor (default: 1000).")
+             command.add_argument("--smoothness-weight", type=float,
+                                  help="Unscaled R2 cost per squared millimeter of reference movement (default: 0.01).")
+             command.add_argument("--pose-weight", type=float,
+                                  help="Unscaled R2 maximum relative socket pose reward per step (default: 0.001).")
++            command.add_argument("--overload-weight", type=float,
++                                 help="R2 cost per unit of relative force excess (default: 0.001; 0 disables).")
++            command.add_argument("--overload-limits-n", type=float, nargs=2,
++                                 metavar=("PEG_SOCKET", "LATERAL"),
++                                 help="R2 peg-socket total and lateral force limits in N (defaults: 10 5).")
+             command.add_argument("--gpu-hours", type=float, default=2.0, choices=(2.0, 3.0, 4.0))
+             command.add_argument("--train-transitions", type=int,
+                                  help="Stop at this total number of environment transitions, within the GPU-hour budget.")
+@@ -423,6 +435,13 @@ def main():
+     if args.mode == "eval" and ((args.condition == LEARNED) != (args.residual is not None)):
+         command.error("--residual is required only for spring_learned_reference")
+     if args.mode == "train":
++        if args.reward_profile != "R2" and (args.overload_weight is not None or args.overload_limits_n is not None):
++            command.error("overload options require --reward-profile R2")
++        limits = args.overload_limits_n or [10.0, 5.0]
++        weight = args.overload_weight if args.overload_weight is not None else 0.001
++        if not all(isfinite(x) and x > 0 for x in limits) or not isfinite(weight) or weight < 0:
++            command.error("overload limits must be finite and positive and weight finite and nonnegative")
++        args.overload = {"weight": weight, "limits_n": limits} if args.reward_profile == "R2" and weight else None
+         if args.num_envs < 1 or not 42000 <= args.seed <= 42999:
+             command.error("training needs positive num-envs and a seed in the reserved 42000–42999 range")
+         if args.train_transitions is not None and (
+diff --git a/play2perfect/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py b/play2perfect/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+index df77b91..562514e 100644
+--- a/play2perfect/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
++++ b/play2perfect/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+@@ -398,6 +398,8 @@ class PreciseAssemblyEnv(PlayEnv):
+         if hasattr(self, "prev_episode_env_max_goals"):
+             self.prev_episode_env_max_goals[env_ids] = self.env_max_goals[env_ids]
+             self.prev_episode_is_random_goal[env_ids] = self.is_random_goal_env[env_ids]
++        if getattr(self, "contact_pairs", None) is not None:
++            self.contact_pairs.reset(env_ids)
+         if getattr(self, "contact_features", None) is not None:
+             self.contact_features.reset(env_ids)
+         super()._reset_idx(env_ids)
+diff --git a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+index 16afcf0..a7e4d6f 100644
+--- a/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
++++ b/play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py
+@@ -16,8 +16,9 @@ def socket_pose_error(pose, nominal):
+ 
+ 
+ class SpringSocketEnv(PreciseAssemblyEnv):
+-    def __init__(self, cfg, render_mode=None, *, track_peg_contact=False, **kwargs):
+-        self.track_peg_contact = track_peg_contact
++    def __init__(self, cfg, render_mode=None, *, track_peg_contact=False, overload_limits_n=None, **kwargs):
++        self.track_peg_contact = track_peg_contact or overload_limits_n is not None
++        self.overload_limits_n = overload_limits_n
+         validate_support_cfg(cfg.socket_support)
+         pih = cfg.precise_assembly
+         if pih.problem != "tight_insertion" or pih.goal_mode not in ("preInsertAndFinal", "finalGoalOnly"):
+@@ -27,15 +28,27 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         self._support_ready = False
+         super().__init__(cfg, render_mode=render_mode, **kwargs)
+         self.socket_support = SocketSupport(self)
+-        if track_peg_contact:
++        if self.track_peg_contact:
+             self.contact_seen = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
+             self.contact_sample_valid = torch.zeros_like(self.contact_seen)
+             self.first_contact_pose = self.socket_support.nominal_pose_w.clone()
+             self._substeps_started = 0
++        if self.track_peg_contact:
++            from evaluation.contact_pairs import ContactPairBuffer, PairSpec
++            sensor = self.scene.sensors["peg_socket_contact"]
++            self.contact_pairs = ContactPairBuffer(self.num_envs, [PairSpec(
++                "peg_socket", sensor.cfg.prim_path, sensor.cfg.filter_prim_paths_expr[0], fingers=1)],
++                device=self.device, scene_version="kuka-sharpa-tight-insertion",
++                robot_id="kuka-left-sharpa", support_mode="spring")
++        if overload_limits_n is not None:
++            self.overload_limits_n = torch.tensor(overload_limits_n, device=self.device)
++            direction = torch.tensor(self._pih_problem.insertion_direction, device=self.device)
++            self._insertion_axis = direction / direction.norm()
+         self._support_ready = True
+ 
+     def _setup_scene(self):
+-        setup_scene(self, dynamic_socket=True, track_peg_contact=self.track_peg_contact)
++        setup_scene(self, dynamic_socket=True, track_peg_contact=self.track_peg_contact,
++)
+ 
+     def _reset_peg_episode(self, env_ids, initial_state=None):
+         super()._reset_peg_episode(env_ids, initial_state)
+@@ -67,16 +80,83 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+ 
+     def _capture_contact(self):
+         # Read the completed physics substep, before the next substep or auto-reset.
+-        force = self.scene.sensors["peg_socket_contact"].data.force_matrix_w
++        sensor = self.scene.sensors.get("peg_socket_contact")
++        matrix = sensor.data.force_matrix_w if sensor is not None else None
+         pose = self.hole.data.root_state_w[:, :7]
+-        forces = force.flatten(1)
+-        self.contact_sample_valid = torch.isfinite(forces).all(dim=1) & torch.isfinite(pose).all(dim=1)
++        # One socket body filtered to one peg body; a missing reading stays unknown.
++        if matrix is None:
++            forces = torch.full_like(pose[:, :3], torch.nan)
++        elif matrix.shape == (self.num_envs, 1, 1, 3):
++            forces = matrix[:, 0, 0, :]
++        else:
++            raise ValueError(f"Expected one socket body filtered to one peg, got {matrix.shape}")
++        if not getattr(self, "pair_processing_enabled", True):
++            # Matched-sensor benchmark only. All R2 pair terms fail closed below.
++            self.contact_sample_valid = torch.isfinite(forces).all(dim=1) & torch.isfinite(pose).all(dim=1)
++            touching = self.contact_sample_valid & forces.ne(0).any(dim=1)
++            first = touching & ~self.contact_seen
++            self.first_contact_pose.copy_(torch.where(first[:, None], pose, self.first_contact_pose))
++            self.contact_seen |= touching
++            return forces
++        now = self._sim_step_counter * self.physics_dt
++        raw = torch.zeros(self.num_envs, 1, 5, 3, device=self.device)
++        raw[:, 0, 0] = forces
++        present = torch.zeros(self.num_envs, 1, 5, dtype=torch.bool, device=self.device)
++        present[:, 0, 0] = matrix is not None
++        sampled = torch.ones_like(present)
++        sample_episode = self.contact_pairs.caches["peg_socket"].episode_id.clone()
++        self.contact_pair_raw_w = raw.clone()
++        injection = getattr(self, "contact_pair_fault_injector", None)
++        if injection is not None:
++            raw, sampled, present, sample_episode = injection(
++                raw, sampled, present, sample_episode, now)
++        spec = self.contact_pairs.specs["peg_socket"]
++        self.contact_pairs.update("peg_socket", raw, now, sampled=sampled,
++            present=present, sample_episode_id=sample_episode,
++            measured_body=spec.measured_body, filtered_body=spec.filtered_body)
++        sample = self.contact_pairs.consume("peg_socket", now)
++        self.contact_sample_valid = sample["force_valid"][:, 0, 0] & torch.isfinite(pose).all(dim=1)
++        forces = sample["force_w"][:, 0, 0]
+         touching = self.contact_sample_valid & forces.ne(0).any(dim=1)
+         first = touching & ~self.contact_seen
+         self.first_contact_pose.copy_(torch.where(
+             first[:, None], pose, self.first_contact_pose
+         ))
+         self.contact_seen |= touching
++        return forces
++
++    def _record_overload(self, force_w):
++        from evaluation.support_residual.overload import overload_sample
++        if not getattr(self, "pair_processing_enabled", True):
++            self.extras["overload_excess"] = torch.zeros(self.num_envs,2,device=self.device)
++            self.extras["overload_eligible"] = torch.zeros(self.num_envs,2,dtype=torch.bool,device=self.device)
++            self.extras["overload_stage"] = self._successes.clone()
++            return
++
++        # Week4 finger diagnostics are independent from peg/socket reward validity.
++        if self.contact_features is None:
++            self.extras["finger_value_env0"] = torch.zeros(5, device=self.device)
++            self.extras["finger_valid_env0"] = torch.zeros(5, dtype=torch.bool, device=self.device)
++        else:
++            self.extras["finger_value_env0"] = self.contact_features.contact_value[0, 0].clone()
++            self.extras["finger_valid_env0"] = self.contact_features.valid[0, 0].clone()
++        sample = self.contact_pairs.consume("peg_socket", self._sim_step_counter * self.physics_dt)
++        quat = self.hole.data.root_quat_w
++        quat_norm = quat.norm(dim=1, keepdim=True)
++        axis_w = quat_apply(quat / quat_norm, self._insertion_axis.expand_as(force_w).contiguous())
++        direction_valid = ((quat_norm[:, 0] - 1).abs() < 1e-4) & torch.isfinite(axis_w).all(dim=1)
++        # The parent advances successes after this capture, including on terminal steps.
++        stage = self._successes.clone()
++        excess, eligible = overload_sample(
++            stage, self._num_insertion_goals - 1,
++            force_w, axis_w, direction_valid, self.overload_limits_n,
++            force_valid=sample["force_valid"][:, 0, 0],
++            data_fresh=sample["age_s"][:, 0, 0] <= self.contact_pairs.caches["peg_socket"].cfg.stale_timeout_s,
++            correct_contact_pair=sample["configured"][:, 0, 0],
++        )
++        self.extras["overload_excess"] = excess
++        self.extras["overload_eligible"] = eligible
++        self.extras["overload_stage"] = stage
+ 
+     def _refresh_socket_target(self, env_ids=None):
+         ids = self.socket_support.ids if env_ids is None else env_ids
+@@ -104,7 +184,9 @@ class SpringSocketEnv(PreciseAssemblyEnv):
+         if self._support_ready:
+             self._refresh_socket_target()
+             if self.track_peg_contact:
+-                self._capture_contact()
++                force_w = self._capture_contact()
++                if self.overload_limits_n is not None:
++                    self._record_overload(force_w)
+                 nominal = self.socket_support.nominal_pose_w
+                 baseline = socket_pose_error(self.first_contact_pose, nominal)
+                 current = socket_pose_error(self.hole.data.root_state_w[:, :7], nominal)
+diff --git a/play2perfect/scripts/run_week5_contact.py b/play2perfect/scripts/run_week5_contact.py
+new file mode 100644
+index 0000000..a5416d3
+--- /dev/null
++++ b/play2perfect/scripts/run_week5_contact.py
+@@ -0,0 +1,233 @@
++"""Real KUKA physics acceptance using the team's frozen base and R2 consumer.
++
++No training. Faults alter the actual producer/cache boundary. Durable JSONL
++contains pre-auto-reset snapshots. Algorithmic fault assertions are explicitly
++separate from naturally occurring physical contact/overload evidence.
++"""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++import traceback
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT), str(ROOT / "rl_games")]
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument("--output", type=Path, required=True)
++    p.add_argument("--checkpoint", type=Path, required=True)
++    p.add_argument("--steps", type=int, default=240)
++    p.add_argument("--num-envs", type=int, default=2)
++    p.add_argument("--seed", type=int, default=314159)
++    p.add_argument("--faults", action="store_true")
++    p.add_argument("--benchmark", action="store_true")
++    p.add_argument("--record", action="store_true")
++    args = p.parse_args()
++    args.output.mkdir(parents=True, exist_ok=False)
++    os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
++    report = dict(status="FAIL", source="REAL_GPU_PHYSICS", platform="KUKA-left-Sharpa",
++        support_mode="spring", seed=args.seed, checkpoint_sha256=sha(args.checkpoint),
++        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
++        source_sha256={str(f.relative_to(ROOT)): sha(f) for folder in ("evaluation", "isaacsimenvs", "scripts")
++                       for f in (ROOT / folder).rglob("*.py")},
++        residual_checkpoint=None, residual_mode="zero reference; existing formal R2 reward consumer",
++        unavailable=["right_hand_peg", "left_hand_socket", "contact_pos", "friction", "wrench"])
++    env = app = None
++    def dump(name, data):
++        from evaluation.episode_reporting import json_values
++        (args.output / name).write_text(json.dumps(json_values(data), ensure_ascii=False,
++            allow_nan=False, indent=2), encoding="utf8")
++    try:
++        from isaaclab.app import AppLauncher
++        app = AppLauncher(headless=True, enable_cameras=args.record, kit_args="--/app/vulkan=false").app
++        import torch
++        import isaacsimenvs
++        from isaaclab.utils.math import subtract_frame_transforms, quat_apply, quat_box_minus
++        from evaluation.eval_isaacsim import _apply_env_overrides
++        from evaluation.episode_reporting import reset_for_evaluation, json_values, success_criteria
++        from evaluation.support_residual.run import create_base
++        from evaluation.support_residual.policy import ReferenceController
++        from evaluation.support_residual.ppo import step_env
++        from isaacsimenvs.tasks.precise_assembly.socket_support_cfg import SpringSocketEnvCfg
++        from isaacsimenvs.tasks.precise_assembly.spring_socket_env import SpringSocketEnv
++        cfg = SpringSocketEnvCfg()
++        _apply_env_overrides(cfg, problem="tight_insertion", goal_mode="preInsertAndFinal",
++            random_goal_fraction=0., insertion_success_tolerance=None, retract_success_tolerance=.005,
++            num_envs=args.num_envs, sim_device="cuda:0", sdf=False, keep_dr=False, extra_overrides={})
++        cfg.seed = args.seed
++        cfg.contact_features.enabled = True
++        cfg.socket_support.allow_reference_commands = True
++        cfg.socket_support.reference_xy_limit_m = .01
++        cfg.socket_support.reference_xy_speed_limit_m_s = .02
++        env = SpringSocketEnv(cfg, overload_limits_n=[10., 5.])
++        env.record_episode_diagnostics = True
++        camera = None
++        if args.record:
++            from isaaclab.sensors import Camera, CameraCfg
++            import isaaclab.sim as sim_utils
++            camera = Camera(CameraCfg(prim_path="/World/Week5Camera", update_period=0.,
++                height=480,width=640,data_types=["rgb"],spawn=sim_utils.PinholeCameraCfg(
++                    focal_length=24.,horizontal_aperture=30.,clipping_range=(.01,20.))))
++            env.sim.reset()
++            camera.set_world_poses_from_view(eyes=torch.tensor([[1.3,1.3,1.5]],device=env.device),
++                targets=torch.tensor([[0.,0.,.7]],device=env.device))
++            (args.output/"frames").mkdir()
++
++        base = create_base(env, "Isaacsimenvs-PreciseAssemblySpringSocket-Direct-v0", args.checkpoint)
++        controller = ReferenceController(env)
++        raw_obs, probes = reset_for_evaluation(env, base.wrapped, base.player, args.seed)
++        if raw_obs is None or any(r["fell"] or r["ejected"] for r in probes):
++            raise RuntimeError(f"Unusable initial state {probes}")
++        base.reset()
++        obs = raw_obs  # reset_for_evaluation returns the player's processed observation.
++        report.update(config=cfg.to_dict(), reset_probes=probes, criteria=success_criteria(env),
++            physics_dt=env.physics_dt, control_dt=env.step_dt, num_envs=env.num_envs,
++            base_observation_shape=list(obs.shape), residual_observation_shape=list(controller.observation().shape),
++            pair_map={k:vars(v) for k,v in env.contact_pairs.specs.items()},
++            sensor_shapes={k:list(v.data.force_matrix_w.shape) for k,v in env.scene.sensors.items()
++                           if v.data.force_matrix_w is not None})
++        cpu = lambda x: json_values(x.detach().cpu().tolist())
++        initial_state = {"joint_pos":cpu(env.robot.data.joint_pos),
++            "joint_vel":cpu(env.robot.data.joint_vel),"peg":cpu(env.object.data.root_state_w),
++            "socket":cpu(env.hole.data.root_state_w)}
++        dump("initial_state.json",initial_state)
++        report["initial_state_sha256"] = sha(args.output/"initial_state.json")
++        def frozen_identity():
++            h=hashlib.sha256()
++            for name,value in sorted(base.player.model.state_dict().items()):
++                h.update(name.encode());h.update(value.detach().cpu().numpy().tobytes())
++            return h.hexdigest()
++        report["base_state_before_sha256"] = frozen_identity()
++        initial_counter = env.common_step_counter
++        old_episode = None
++        event = {"name":"normal"}
++        def inject(raw, sampled, present, episode, now):
++            nonlocal old_episode
++            t = env.common_step_counter - initial_counter
++            event["name"] = "normal"
++            if 15 <= t < 20:
++                present[0, 0, 0] = False; event["name"] = "missing_pair"
++            elif 25 <= t < 38:
++                sampled[0, 0, 0] = False; event["name"] = "held_sample_then_stale"
++            elif 43 <= t < 47:
++                raw[0, 0, 0, 0] = torch.nan; event["name"] = "nonfinite"
++            elif 53 <= t < 56 and old_episode is not None:
++                episode[0] = old_episode[0]; event["name"] = "late_old_episode"
++            return raw, sampled, present, episode
++        if args.faults:
++            env.contact_pair_fault_injector = inject
++        capture = {}
++        original_rewards = env._get_rewards
++        def capture_rewards():
++            result = original_rewards()
++            sample = env.contact_pairs.consume("peg_socket", env._sim_step_counter * env.physics_dt)
++            relp, relq = subtract_frame_transforms(env.hole.data.root_pos_w, env.hole.data.root_quat_w,
++                env.object.data.root_pos_w, env.object.data.root_quat_w)
++            capture.clear()
++            capture.update(episode_id=cpu(sample["episode_id"]), sim_time=env._sim_step_counter * env.physics_dt,
++                control_step=env.common_step_counter, physics_step=env._sim_step_counter,
++                stage=cpu(env.extras["overload_stage"]), peg_socket={k:cpu(v) if torch.is_tensor(v) else v
++                    for k,v in sample.items()}, raw_sensor_force_w=cpu(env.contact_pair_raw_w),
++                right_hand_peg=None, left_hand_socket=None,
++                legacy_left_hand_peg={k:cpu(v) for k,v in env.contact_features.snapshot().items()},
++                relative_position_socket_m=cpu(relp), relative_orientation_socket_wxyz=cpu(relq),
++                relative_position_error=cpu(env._keypoints_max_dist),
++                insertion_depth=cpu((relp * env._insertion_axis).sum(-1)),
++                socket_displacement=cpu((env.hole.data.root_pos_w-env.socket_support.nominal_pose_w[:,:3]).norm(dim=-1)),
++                overload_eligible=cpu(env.extras["overload_eligible"]),
++                overload_excess=cpu(env.extras["overload_excess"]),
++                other_reward_components={k:cpu(v) for k,v in env._reward_terms.items() if torch.is_tensor(v)},
++                physics_reward=cpu(result), fault=event["name"],
++                termination_flags={k:cpu(v) for k,v in env.episode_diagnostics.items()},
++                insertion_success=cpu(env._successes>=env.env_max_goals),
++                withdrawal_success=cpu(env.retract_succeeded))
++            if camera is not None and env.common_step_counter%12==0:
++                import imageio.v3 as iio
++                env.sim.render();camera.update(env.step_dt,force_recompute=True)
++                frame=f"frames/physics_{env._sim_step_counter:07d}.png"
++                iio.imwrite(args.output/frame,camera.data.output["rgb"][0,:,:,:3].cpu().numpy())
++                capture["frame"]=frame
++            return result
++        env._get_rewards = original_rewards if args.benchmark else capture_rewards
++        rows = []
++        benchmarks = []
++        measurement_steps = min(args.steps, 80) if args.benchmark else args.steps
++        modes = [False,True,True,False,False,True] if args.benchmark else [True]
++        with (args.output / "trace.jsonl").open("w", encoding="utf8") as stream:
++            for run_index, enabled in enumerate(modes):
++                if args.benchmark:
++                    env.pair_processing_enabled = enabled
++                    raw_obs, _ = reset_for_evaluation(env, base.wrapped, base.player, args.seed)
++                    obs = raw_obs; base.reset()
++                    for _ in range(20):
++                        residual_obs = controller.observation()
++                        active = controller.active_mask(residual_obs)
++                        controller.command(torch.zeros(env.num_envs,2,device=env.device),active)
++                        obs, _, _, _ = step_env(base,obs,env.socket_support,.01,.001,1000.,active,
++                            {"weight":.001,"limits_n":[10.,5.]})
++                torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
++                started = time.perf_counter()
++                for step in range(1, measurement_steps+1):
++                    residual_obs = controller.observation()
++                    active = controller.active_mask(residual_obs)
++                    controller.command(torch.zeros(env.num_envs, 2, device=env.device), active)
++                    consumed = env.contact_pairs.consume("peg_socket", env._sim_step_counter*env.physics_dt)
++                    obs, components, done, gates = step_env(base, obs, env.socket_support, .01, .001, 1000., active,
++                        {"weight":.001,"limits_n":[10.,5.]})
++                    if not args.benchmark:
++                        row = dict(capture, local_step=step, consumed_episode=cpu(consumed["episode_id"]),
++                            consumed_valid=cpu(consumed["valid"]), consumed_age_s=cpu(consumed["age_s"]),
++                            residual_active=cpu(active), reward_branch="formal_R2_step_env",
++                            reward_components=cpu(components), overload_reward=cpu(components[:,-2:]),
++                            total_reward=cpu(components.sum(-1)), done=cpu(done))
++                        stream.write(json.dumps(row, allow_nan=False)+"\n"); stream.flush(); rows.append(row)
++                    if args.faults and step == 51:
++                        before = env.contact_pairs.consume("peg_socket",env._sim_step_counter*env.physics_dt)
++                        old_episode = before["episode_id"].clone()
++                        env._reset_idx(torch.tensor([0],device=env.device))
++                        after = env.contact_pairs.consume("peg_socket",env._sim_step_counter*env.physics_dt)
++                        isolated = all(torch.equal(before[k][1:], after[k][1:]) for k in ("force_w","valid","age_s","episode_id"))
++                        report["async_reset"] = dict(pass_=isolated and not bool(after["valid"][0].any()),
++                            before={k:cpu(before[k]) for k in ("force_w","valid","age_s","episode_id")},
++                            after={k:cpu(after[k]) for k in ("force_w","valid","age_s","episode_id")})
++                        base.clear_done(torch.tensor([True]+[False]*(env.num_envs-1),device=env.device))
++                        from evaluation.support_residual.run import first_observation
++                        obs = first_observation(env,base)
++                    if step % 30 == 0 and not args.benchmark:
++                        print("PHYSICS",step,"stage",row["stage"],"valid",row["peg_socket"]["valid"],flush=True)
++                torch.cuda.synchronize()
++                wall = time.perf_counter()-started
++                free,total = torch.cuda.mem_get_info()
++                benchmarks.append(dict(repeat=run_index//2,enabled=enabled,wall_s=wall,
++                    env_steps_s=measurement_steps*env.num_envs/wall,control_step_ms=wall*1000/measurement_steps,
++                    peak_allocated=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved(),
++                    device_used_bytes=total-free, gpu=torch.cuda.get_device_name(), steps=measurement_steps))
++        report["base_state_after_sha256"] = frozen_identity()
++        report["base_frozen_unchanged"] = report["base_state_before_sha256"] == report["base_state_after_sha256"]
++        report.update(status="PASS" if report["base_frozen_unchanged"] else "FAIL", measurements=benchmarks,
++            normal_contact_steps=sum(any(e[0][0] for e in r["peg_socket"]["contact_mask"]) for r in rows),
++            trace_sha256=sha(args.output/"trace.jsonl"), termination="bounded diagnostic; natural done flags retained",
++            note="Diagnostic R2 consumption, no PPO training or success-rate claim")
++        if args.faults and not report.get("async_reset",{}).get("pass_"):
++            report["status"]="FAIL"
++    except Exception:
++        report["error"] = traceback.format_exc(); print(report["error"],flush=True)
++    finally:
++        dump("result.json",report)
++        print("RESULT",report["status"],flush=True)
++        sys.stdout.flush();sys.stderr.flush()
++    os._exit(0 if report["status"]=="PASS" else 1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/play2perfect/scripts/run_week5_fr3.py b/play2perfect/scripts/run_week5_fr3.py
+new file mode 100644
+index 0000000..d4bb8bf
+--- /dev/null
++++ b/play2perfect/scripts/run_week5_fr3.py
+@@ -0,0 +1,41 @@
++"""Run the separately checked-out team FR3 scene with a minimal contact hook.
++
++--dependency-root points to the upstream play2perfect folder. All remaining
++arguments belong to its existing run_desktop CLI. One checked source anchor
++passes the existing phase label to the adapter; upstream task/control untouched.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path[:0]=[str(ROOT),str(ROOT/"rl_games")]
++
++
++def main():
++    p=argparse.ArgumentParser(add_help=False)
++    p.add_argument("--dependency-root",type=Path,required=True)
++    p.add_argument("--pair-faults",action="store_true")
++    args,remaining=p.parse_known_args()
++    dep=args.dependency_root.resolve()
++    import evaluation
++    evaluation.__path__.append(str(dep/"evaluation"))
++    import evaluation.week5.peg_contact_diagnostic as diagnostic
++    from evaluation.fr3_contact_adapter import diagnostic_class
++    diagnostic.PegContactDiagnostic=diagnostic_class(diagnostic.PegContactDiagnostic)
++    diagnostic.PegContactDiagnostic.inject_faults=args.pair_faults
++    runner=dep/"evaluation/week5/run_desktop.py"
++    source=runner.read_text(encoding="utf8")
++    anchor="if contact_diag:contact_summary=contact_diag.sample(dt,episode,t+(substep+1)*dt,objects['peg'])"
++    if source.count(anchor)!=1:
++        raise RuntimeError("Upstream phase hook changed; re-audit before execution")
++    source=source.replace(anchor,"if contact_diag:contact_diag.phase=phase;contact_summary=contact_diag.sample(dt,episode,t+(substep+1)*dt,objects['peg'])")
++    sys.argv=[str(runner)]+remaining
++    print("FR3 integration hook",json.dumps(dict(upstream_runner_sha256=hashlib.sha256(runner.read_bytes()).hexdigest(),
++        executed_runner_sha256=hashlib.sha256(source.encode()).hexdigest(),hook="pass exact upstream phase to pair adapter")),flush=True)
++    exec(compile(source,str(runner),"exec"),{"__name__":"__main__","__file__":str(runner)})
++
++
++if __name__=="__main__":main()
+diff --git a/play2perfect/tests/test_contact_pairs.py b/play2perfect/tests/test_contact_pairs.py
+new file mode 100644
+index 0000000..bc6ca88
+--- /dev/null
++++ b/play2perfect/tests/test_contact_pairs.py
+@@ -0,0 +1,96 @@
++"""Algorithmic CPU/GPU tests; these are not physical sensor acceptance."""
++import sys
++from pathlib import Path
++
++import pytest
++import torch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from evaluation.contact_pairs import ContactPairBuffer, PairSpec
++from evaluation.support_residual.overload import overload_sample
++
++
++@pytest.fixture(params=["cpu"] + (["cuda:0"] if torch.cuda.is_available() else []))
++def pairs(request):
++    return ContactPairBuffer(2, [PairSpec("right_hand_peg", "tips", "peg", "right"),
++        PairSpec("peg_socket", "socket", "peg", fingers=1)], device=request.param)
++
++
++def acquire(pairs, t=0., value=20., **kw):
++    raw = torch.zeros_like(pairs.force_w["peg_socket"])
++    raw[:, 0, 0, 0] = value
++    pairs.update("peg_socket", raw, t, measured_body="socket", filtered_body="peg", **kw)
++    return pairs.consume("peg_socket", t)
++
++
++def gate(s, direction=None, stage=None):
++    force = s["force_w"][:, 0, 0]
++    n = len(force)
++    axis = torch.zeros_like(force); axis[:, 2] = 1
++    yes = torch.ones(n, dtype=torch.bool, device=force.device)
++    return overload_sample(torch.ones(n, device=force.device) if stage is None else stage, 1,
++        force, axis, yes if direction is None else direction, force.new_tensor([10., 5.]),
++        force_valid=s["force_valid"][:, 0, 0], data_fresh=s["age_s"][:, 0, 0] <= .1,
++        correct_contact_pair=s["configured"][:, 0, 0])
++
++
++def test_real_zero_is_valid_but_missing_pair_is_not(pairs):
++    s = acquire(pairs, value=0.)
++    assert s["valid"][:, 0, 0].all() and not s["contact_mask"].any()
++    assert gate(s)[1].all() and not gate(s)[0].any()
++    assert not pairs.consume("left_hand_socket", 0.)["valid"].any()
++    assert not s["valid"][..., 1:].any()
++
++
++def test_wrong_object_does_not_refresh(pairs):
++    raw = torch.ones_like(pairs.force_w["peg_socket"])
++    pairs.update("peg_socket", raw, 0., measured_body="socket", filtered_body="table")
++    assert not pairs.consume("peg_socket", 0.)["valid"].any()
++
++
++def test_missing_nonfinite_stale_recovery(pairs):
++    s = acquire(pairs)
++    assert gate(s)[0].gt(0).all()
++    present = torch.ones_like(s["valid"]); present[0, 0, 0] = False
++    s = acquire(pairs, .01, present=present)
++    assert not gate(s)[1][0].any() and gate(s)[1][1].all()
++    s = acquire(pairs, .02, value=float("nan"))
++    assert not gate(s)[1].any() and torch.isfinite(s["force_w"]).all()
++    acquire(pairs, .03)
++    s = pairs.consume("peg_socket", .14)
++    assert not gate(s)[1].any() and s["age_s"][:, 0, 0].gt(.1).all()
++    assert gate(acquire(pairs, .15))[1].all()
++
++
++def test_partial_reset_late_episode_and_recovery(pairs):
++    before = acquire(pairs)
++    episode = before["episode_id"].clone()
++    pairs.reset([0])
++    after = pairs.consume("peg_socket", 0.)
++    for key in ("force_w", "valid", "episode_id", "age_s"):
++        torch.testing.assert_close(before[key][1], after[key][1])
++    assert not after["valid"][0].any()
++    s = acquire(pairs, .01, sample_episode_id=episode)
++    assert not s["valid"][0].any() and s["valid"][1, 0, 0]
++    assert acquire(pairs, .02)["valid"][:, 0, 0].all()
++
++
++def test_stage_and_direction_are_separate(pairs):
++    s = acquire(pairs)
++    no = torch.zeros(2, dtype=torch.bool, device=s["valid"].device)
++    assert gate(s, direction=no)[1].tolist() == [[True, False], [True, False]]
++    assert not gate(s, stage=no)[1].any()
++
++
++def test_finite_fill_without_metadata_fails_closed(pairs):
++    s = acquire(pairs)
++    f = s["force_w"][:, 0, 0]
++    excess, eligible = overload_sample(f[:, 0], 20., f, f / 20.,
++        torch.ones(2, dtype=torch.bool, device=f.device), f.new_tensor([10., 5.]))
++    assert not eligible.any() and not excess.any()
++
++
++def test_fixed_normalization_is_finite_and_bounded(pairs):
++    acquire(pairs, value=1e6)
++    z = pairs.normalized("peg_socket", 0.)
++    assert z.max() == 1 and z.min() == 0 and torch.isfinite(z).all()
+diff --git a/play2perfect/tests/test_r2_overload.py b/play2perfect/tests/test_r2_overload.py
+new file mode 100644
+index 0000000..a196454
+--- /dev/null
++++ b/play2perfect/tests/test_r2_overload.py
+@@ -0,0 +1,87 @@
++import unittest
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import torch
++
++from evaluation.contact_features import ContactFeatureBuffer, FINGERS
++from evaluation.contact_sensor_bridge import acquire_contact_features
++from evaluation.support_residual.overload import overload_sample
++from evaluation.support_residual.ppo import step_env
++
++
++class OverloadTests(unittest.TestCase):
++    def test_final_insertion_to_withdrawal_under_continuous_load(self):
++        # Incoming targets for the last preinsert step, final-goal success step and first withdrawal.
++        stage = torch.tensor([0, 1, 2])
++        force = torch.tensor([[20., 0., 0.]]).repeat(3, 1)
++        axis = torch.tensor([[0., 0., 1.]]).expand_as(force)
++        excess, eligible = overload_sample(stage, 1, force, axis, torch.ones(3, dtype=torch.bool),
++                                          torch.tensor([10., 5.]), force_valid=torch.ones(len(stage), dtype=torch.bool),
++                                          data_fresh=torch.ones(len(stage), dtype=torch.bool),
++                                          correct_contact_pair=torch.ones(len(stage), dtype=torch.bool))
++        self.assertEqual(eligible.tolist(), [[False, False], [True, True], [False, False]])
++        self.assertEqual(excess.tolist(), [[0., 0.], [1., 3.], [0., 0.]])
++
++    def test_phases_pair_validity_and_lateral_direction(self):
++        stage = torch.tensor([0, 0, 1, 1, 1, 1, 2])
++        n = len(stage)
++        force = torch.tensor([[12.0, 16.0, 0.0]]).repeat(n, 1)
++        force[4] = torch.nan
++        force[5] = torch.tensor([12.0, 0.0, 0.0])
++        # Insertion along world X: the 12 N axial component incurs no lateral cost.
++        axis = torch.tensor([[1.0, 0.0, 0.0]]).expand(n, -1)
++        direction = torch.ones(n, dtype=torch.bool)
++        direction[3] = False
++        excess, gates = overload_sample(stage, 1, force, axis, direction, torch.tensor([10., 5.]), force_valid=torch.ones(len(stage), dtype=torch.bool),
++                                          data_fresh=torch.ones(len(stage), dtype=torch.bool),
++                                          correct_contact_pair=torch.ones(len(stage), dtype=torch.bool))
++        torch.testing.assert_close(excess, torch.tensor([
++            [0, 0], [0, 0], [1, 2.2], [1, 0], [0, 0], [0.2, 0], [0, 0],
++        ]))
++        self.assertEqual(gates.tolist(), [
++            [False, False], [False, False], [True, True], [True, False],
++            [False, False], [True, True], [False, False],
++        ])
++
++    def test_tu_acquisition_missing_stale_reset_and_recovery(self):
++        fingers = ContactFeatureBuffer(2)
++        matrix = torch.zeros(2, 1, 1, 3)
++        matrix[:, 0, 0, 0] = torch.tensor([20., 0.])
++        sensors = {f"p2p_finger_{FINGERS[0]}_peg": SimpleNamespace(data=SimpleNamespace(force_matrix_w=matrix))}
++        env = SimpleNamespace(num_envs=2, device="cpu", contact_features=fingers,
++                              scene=SimpleNamespace(sensors=sensors), common_step_counter=1, step_dt=1/60)
++        acquire_contact_features(env)
++        self.assertEqual(fingers.contact_value[:, 0, 0].tolist(), [20., 0.])
++        self.assertEqual(fingers.valid[:, 0, 0].tolist(), [True, True])
++        fingers.reset([0])
++        self.assertEqual(fingers.valid[:, 0, 0].tolist(), [False, True])
++        fingers.advance(0.2)
++        self.assertFalse(fingers.valid.any())
++        env.common_step_counter = 13
++        acquire_contact_features(env)
++        self.assertEqual(fingers.valid[:, 0, 0].tolist(), [True, True])
++        sensors.clear()
++        acquire_contact_features(env)
++        self.assertFalse(fingers.valid.any())
++
++    def test_terminal_step_uses_pre_reset_rewards_and_single_scaling(self):
++        base = Mock()
++        obs = torch.zeros(1, 18)
++        infos = {"episode_final": {"all_goals_hit": torch.tensor([True])},
++                 "socket_pose_score": torch.tensor([0.5]), "overload_excess": torch.tensor([[1., 2.]]),
++                 "overload_eligible": torch.tensor([[True, True]])}
++        base.wrapped.step.return_value = (obs, None, torch.tensor([True]), infos)
++        support = Mock()
++        support.reference_step_delta.return_value = torch.tensor([[0.001, 0.0]])
++        _, parts, done, gates = step_env(base, obs, support, 0.01, 0.001, 1000., torch.tensor([True]), {"weight": 0.001})
++        torch.testing.assert_close(parts, torch.tensor([[1000., 0.5, -10., -1., -2.]]))
++        self.assertTrue(done.item())
++        self.assertTrue(gates.all())
++        # The first contact arrives after an inactive action, even if the final-stage load is high.
++        _, parts, _, gates = step_env(base, obs, support, 0., 0., 1000., torch.tensor([False]), {"weight": 0.001})
++        self.assertFalse(gates.any())
++        self.assertTrue((parts[:, -2:] == 0).all())
++        del infos["overload_excess"]
++        _, r1, _, _ = step_env(base, obs, support, 0., 0., 1000., torch.tensor([True]))
++        torch.testing.assert_close(r1, torch.tensor([[1000., 0., 0.]]))
+-- 
+2.53.0.windows.2
+

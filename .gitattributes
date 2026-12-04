@@ -1,0 +1,9 @@
+*.md text eol=lf
+*.py text eol=lf
+*.json -text
+*.jsonl -text
+*.csv -text
+*.patch -text
+*.svg -text
+*.png binary
+*.pdf binary

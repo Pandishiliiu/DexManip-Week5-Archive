@@ -1,0 +1,47 @@
+{
+  "source_run": "kuka_mask_frozen_final",
+  "initial_state_hashes": [
+    "aeb965d8ea3d7db551f5fab6fb62776cbe2a4c297fcb9d68ee704d4665ac0d27",
+    "aeb965d8ea3d7db551f5fab6fb62776cbe2a4c297fcb9d68ee704d4665ac0d27",
+    "aeb965d8ea3d7db551f5fab6fb62776cbe2a4c297fcb9d68ee704d4665ac0d27"
+  ],
+  "exact_same_state": true,
+  "normalization": "clip(log1p(force_N)/log1p(10_N),0,1); fixed before testing",
+  "design": "Paired offline diagnostic; not independent closed-loop policies or equal-budget PPO",
+  "sensitivity": "Explicit offline +/-0.05N and reference scales 5/20N; not new measured physics",
+  "repeats": [
+    {
+      "repeat": 0,
+      "steps": 234,
+      "first_contact_s": 1.0666666666666667,
+      "mask_transitions": 5,
+      "contact_steps": 167,
+      "force_min_when_mask1_n": 0.3102707862854004,
+      "force_max_when_mask1_n": 35.78678894042969,
+      "raw_force_distinct_rounded_0p01n": 159,
+      "success": true
+    },
+    {
+      "repeat": 1,
+      "steps": 130,
+      "first_contact_s": 1.0833333333333333,
+      "mask_transitions": 5,
+      "contact_steps": 63,
+      "force_min_when_mask1_n": 0.19730819761753082,
+      "force_max_when_mask1_n": 16.04521369934082,
+      "raw_force_distinct_rounded_0p01n": 59,
+      "success": true
+    },
+    {
+      "repeat": 2,
+      "steps": 144,
+      "first_contact_s": 0.95,
+      "mask_transitions": 9,
+      "contact_steps": 77,
+      "force_min_when_mask1_n": 0.20433832705020905,
+      "force_max_when_mask1_n": 27.768882751464844,
+      "raw_force_distinct_rounded_0p01n": 70,
+      "success": true
+    }
+  ]
+}

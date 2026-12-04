@@ -1,0 +1,14 @@
+# Full plots stay in the local delivery; Git carries representative evidence.
+*
+!.gitignore
+!FIGURE_CONTRACT.md
+!fr3_contact_timeline.*
+!mask_vs_continuous.*
+!performance_paired.*
+!kuka_success_verified_final_env0_episode1.*
+!kuka_frozen_final_env0_episode2.*
+!kuka_insertion_fault_final_env0_episode1.*
+!kuka_success_near_terminal.png
+!kuka_natural_failure_near_terminal.png
+!reset_0_last.png
+!reset_0_insertion_close_last.png

@@ -1,0 +1,60 @@
+From 8bb4e0307ea923b04a6fd8cb5200b7d795f14583 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 03:08:31 +0800
+Subject: [PATCH 11/14] test: record physical GPU memory independently of CUDA
+ allocator telemetry
+
+---
+ play2perfect/scripts/run_week5_contact.py | 10 +++++++++-
+ tools/analyze_week5_contact.py            |  4 ++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/play2perfect/scripts/run_week5_contact.py b/play2perfect/scripts/run_week5_contact.py
+index cd36cbe..4ae492f 100644
+--- a/play2perfect/scripts/run_week5_contact.py
++++ b/play2perfect/scripts/run_week5_contact.py
+@@ -268,10 +268,18 @@ def main():
+                 torch.cuda.synchronize()
+                 wall = time.perf_counter()-started
+                 free,total = torch.cuda.mem_get_info()
++                card_memory_mib = None
++                try:
++                    card_memory_mib = int(subprocess.check_output([
++                        "nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
++                        text=True,timeout=15).splitlines()[0].strip())
++                except (OSError, ValueError, subprocess.SubprocessError):
++                    pass
+                 benchmarks.append(dict(repeat=run_index//2,enabled=enabled,wall_s=wall,
+                     env_steps_s=measurement_steps*env.num_envs/wall,control_step_ms=wall*1000/measurement_steps,
+                     peak_allocated=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved(),
+-                    device_used_bytes=total-free, gpu=torch.cuda.get_device_name(), steps=measurement_steps))
++                    device_used_bytes=total-free, nvidia_smi_card_memory_mib=card_memory_mib,
++                    gpu=torch.cuda.get_device_name(), steps=measurement_steps))
+         report["matched_initial_state_hashes"] = reset_hashes
+         report["initial_hash_timing"] = "after physics warmup for benchmark; before measured loop otherwise"
+         report["prewarmup_restore_receipts"] = prewarmup_restore_receipts
+diff --git a/tools/analyze_week5_contact.py b/tools/analyze_week5_contact.py
+index 4d1195f..d43db15 100644
+--- a/tools/analyze_week5_contact.py
++++ b/tools/analyze_week5_contact.py
+@@ -204,7 +204,7 @@ def main():
+         if (run/"trace.jsonl").exists() and "benchmark" not in run.name:
+             summary["kuka"].extend(plot_kuka(run,args.report))
+     csv_write(args.report/"05_PHYSICS/EPISODES.csv",summary["kuka"])
+-    benchmark=args.runs/"kuka_benchmark_verified_final/result.json"
++    benchmark=args.runs/"kuka_benchmark_telemetry_final/result.json"
+     if benchmark.exists():
+         measured=read(benchmark)
+         data=measured["measurements"];csv_write(args.report/"06_PERFORMANCE/RAW_MEASUREMENTS.csv",data)
+@@ -218,7 +218,7 @@ def main():
+             subset=[r for r in data if r["enabled"]==enabled]
+             summary["performance"][str(enabled)]={key:{"mean":statistics.mean(r[key] for r in subset),
+                 "sd":statistics.stdev(r[key] for r in subset)} for key in
+-                ("env_steps_s","control_step_ms","peak_allocated","peak_reserved","device_used_bytes")}
++                ("env_steps_s","control_step_ms","peak_allocated","peak_reserved","device_used_bytes","nvidia_smi_card_memory_mib")}
+         a=summary["performance"]["False"]["env_steps_s"]["mean"];b=summary["performance"]["True"]["env_steps_s"]["mean"]
+         summary["performance"]["throughput_change_percent"]=(b/a-1)*100
+         fig,ax=plt.subplots(figsize=(3.5,2.5),layout="constrained")
+-- 
+2.53.0.windows.2
+

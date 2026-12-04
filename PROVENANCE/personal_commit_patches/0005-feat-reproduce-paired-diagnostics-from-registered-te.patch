@@ -1,0 +1,92 @@
+From 4d2c643c80cbeaf56265b1d1336a8cb1a1f6e862 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:47:38 +0800
+Subject: [PATCH 05/14] feat: reproduce paired diagnostics from registered team
+ starts
+
+---
+ play2perfect/scripts/run_week5_contact.py | 31 ++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/play2perfect/scripts/run_week5_contact.py b/play2perfect/scripts/run_week5_contact.py
+index a5416d3..7c26496 100644
+--- a/play2perfect/scripts/run_week5_contact.py
++++ b/play2perfect/scripts/run_week5_contact.py
+@@ -32,6 +32,9 @@ def main():
+     p.add_argument("--faults", action="store_true")
+     p.add_argument("--benchmark", action="store_true")
+     p.add_argument("--record", action="store_true")
++    p.add_argument("--repeats", type=int, default=1)
++    p.add_argument("--initial-state-index", type=int)
++    p.add_argument("--release", type=Path, default=ROOT/"assets/evaluation/week4/test_starts_v1")
+     args = p.parse_args()
+     args.output.mkdir(parents=True, exist_ok=False)
+     os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
+@@ -69,7 +72,15 @@ def main():
+         cfg.socket_support.allow_reference_commands = True
+         cfg.socket_support.reference_xy_limit_m = .01
+         cfg.socket_support.reference_xy_speed_limit_m_s = .02
+-        env = SpringSocketEnv(cfg, overload_limits_n=[10., 5.])
++        if args.initial_state_index is not None:
++            from evaluation.support_residual.run import configure,release_data
++            manifest,protocol=release_data(args.release)
++            entry=manifest["entries"][args.initial_state_index]
++            env,_=configure(args,True,protocol,num_envs=args.num_envs,
++                track_peg_contact=True,overload_limits_n=[10.,5.])
++            cfg=env.cfg
++        else:
++            env = SpringSocketEnv(cfg, overload_limits_n=[10., 5.])
+         env.record_episode_diagnostics = True
+         camera = None
+         if args.record:
+@@ -90,6 +101,14 @@ def main():
+             raise RuntimeError(f"Unusable initial state {probes}")
+         base.reset()
+         obs = raw_obs  # reset_for_evaluation returns the player's processed observation.
++        if args.initial_state_index is not None:
++            from evaluation.week4.test_start_loader import load_start
++            from evaluation.support_residual.run import first_observation
++            restored=load_start(env,args.release,entry,"spring_zero_residual")
++            if restored["max_abs_error"]>1e-6:raise RuntimeError("Frozen restore exceeds tolerance")
++            obs=first_observation(env,base)
++            report.update(frozen_start=entry,restore=restored,criteria_protocol=protocol,
++                          protocol_sha256=sha(args.release/"protocol.json"))
+         report.update(config=cfg.to_dict(), reset_probes=probes, criteria=success_criteria(env),
+             physics_dt=env.physics_dt, control_dt=env.step_dt, num_envs=env.num_envs,
+             base_observation_shape=list(obs.shape), residual_observation_shape=list(controller.observation().shape),
+@@ -139,7 +158,7 @@ def main():
+                 stage=cpu(env.extras["overload_stage"]), peg_socket={k:cpu(v) if torch.is_tensor(v) else v
+                     for k,v in sample.items()}, raw_sensor_force_w=cpu(env.contact_pair_raw_w),
+                 right_hand_peg=None, left_hand_socket=None,
+-                legacy_left_hand_peg={k:cpu(v) for k,v in env.contact_features.snapshot().items()},
++                legacy_left_hand_peg=None if env.contact_features is None else {k:cpu(v) for k,v in env.contact_features.snapshot().items()},
+                 relative_position_socket_m=cpu(relp), relative_orientation_socket_wxyz=cpu(relq),
+                 relative_position_error=cpu(env._keypoints_max_dist),
+                 insertion_depth=cpu((relp * env._insertion_axis).sum(-1)),
+@@ -162,9 +181,13 @@ def main():
+         rows = []
+         benchmarks = []
+         measurement_steps = min(args.steps, 80) if args.benchmark else args.steps
+-        modes = [False,True,True,False,False,True] if args.benchmark else [True]
++        modes = [False,True,True,False,False,True] if args.benchmark else [True]*args.repeats
+         with (args.output / "trace.jsonl").open("w", encoding="utf8") as stream:
+             for run_index, enabled in enumerate(modes):
++                if run_index>0 and not args.benchmark:
++                    raw_obs,_=reset_for_evaluation(env,base.wrapped,base.player,args.seed)
++                    obs=raw_obs;base.reset()
++                    initial_counter=env.common_step_counter
+                 if args.benchmark:
+                     env.pair_processing_enabled = enabled
+                     raw_obs, _ = reset_for_evaluation(env, base.wrapped, base.player, args.seed)
+@@ -185,7 +208,7 @@ def main():
+                     obs, components, done, gates = step_env(base, obs, env.socket_support, .01, .001, 1000., active,
+                         {"weight":.001,"limits_n":[10.,5.]})
+                     if not args.benchmark:
+-                        row = dict(capture, local_step=step, consumed_episode=cpu(consumed["episode_id"]),
++                        row = dict(capture, repeat=run_index, local_step=step, consumed_episode=cpu(consumed["episode_id"]),
+                             consumed_valid=cpu(consumed["valid"]), consumed_age_s=cpu(consumed["age_s"]),
+                             residual_active=cpu(active), reward_branch="formal_R2_step_env",
+                             reward_components=cpu(components), overload_reward=cpu(components[:,-2:]),
+-- 
+2.53.0.windows.2
+

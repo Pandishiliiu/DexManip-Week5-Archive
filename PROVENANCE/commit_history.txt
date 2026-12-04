@@ -1,0 +1,271 @@
+commit 05a6f5832c2241a890a1273006b781225c5a3946
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:18:03 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:18:03 2026 +0800
+
+    docs: record formal PR, passing checks and final delivery provenance
+
+ reports/week5_contact/00_STATUS/PROGRESS.md        |   7 +-
+ reports/week5_contact/00_STATUS/TASK_CHECKLIST.md  |   2 +-
+ .../week5_contact/09_SUBMISSION/FINAL_REPORT.md    |   2 +
+ .../week5_contact/09_SUBMISSION/PR_RECEIPT.json    |  28 +++
+ .../09_SUBMISSION/RESULTS_ONE_PAGE.md              |   2 +
+ .../week5_contact/09_SUBMISSION/VALIDATION.json    |   8 +-
+ reports/week5_contact/ARTIFACT_MANIFEST.json       | 233 ++++++++++++++++++---
+ 7 files changed, 248 insertions(+), 34 deletions(-)
+
+commit 1c384935d4b58d26673f5099ee0d3659e477b95d
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:15:14 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:15:14 2026 +0800
+
+    fix: normalize SVG evidence and retain reproducible encoding analysis
+
+ .../05_PHYSICS/MASK_VS_CONTINUOUS/SUMMARY.json     |    7 +-
+ .../07_FIGURES/fr3_contact_timeline.svg            | 4838 ++++++++++----------
+ .../07_FIGURES/kuka_frozen_final_env0_episode2.svg |  674 +--
+ .../kuka_insertion_fault_final_env0_episode1.svg   | 2862 ++++++------
+ .../kuka_success_verified_final_env0_episode1.svg  | 1264 ++---
+ .../07_FIGURES/mask_vs_continuous.pdf              |  Bin 36245 -> 36245 bytes
+ .../07_FIGURES/mask_vs_continuous.svg              | 1468 +++---
+ .../07_FIGURES/performance_paired.svg              |   92 +-
+ .../week5_contact/09_SUBMISSION/RUN_COMMANDS.md    |    1 +
+ tools/analyze_week5_contact.py                     |    2 +
+ tools/compare_week5_contact_encodings.py           |   75 +
+ 11 files changed, 5680 insertions(+), 5603 deletions(-)
+
+commit 05a2683c6b58d1dd22d5c71ff7b35e17276a69ed
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:14:10 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:14:10 2026 +0800
+
+    docs: deliver Week 5 physical evidence, reward contracts and measured limitations
+
+ reports/week5_contact/00_STATUS/BLOCKERS.md        |     8 +
+ reports/week5_contact/00_STATUS/PROGRESS.md        |     2 +
+ reports/week5_contact/00_STATUS/TASK_CHECKLIST.md  |    21 +
+ .../01_REPOSITORY/BASELINE_MANIFEST.json           |    18 +
+ .../week5_contact/01_REPOSITORY/DEPENDENCY_MAP.md  |     8 +
+ .../01_REPOSITORY/REPOSITORY_AUDIT.md              |    10 +
+ .../02_INTERFACE/CONTACT_INTERFACE.md              |    27 +
+ .../week5_contact/02_INTERFACE/CONTACT_PAIR_MAP.md |    16 +
+ reports/week5_contact/02_INTERFACE/DATAFLOW.md     |     6 +
+ .../week5_contact/03_REWARD/REWARD_CONSUMPTION.md  |    11 +
+ .../03_REWARD/REWARD_DEPENDENCY_MATRIX.csv         |     9 +
+ .../03_REWARD/REWARD_GATE_CONTRACT.md              |    13 +
+ reports/week5_contact/04_TESTS/FAULT_EVIDENCE.json | 13161 +++++++++++++++++++
+ .../week5_contact/04_TESTS/REGRESSION/PDF_QA.json  |    32 +
+ .../week5_contact/04_TESTS/REGRESSION/current.log  |     2 +
+ .../04_TESTS/REGRESSION/figure_preflight.log       |    33 +
+ .../04_TESTS/REGRESSION/final_unit.log             |     2 +
+ reports/week5_contact/04_TESTS/REGRESSION/unit.xml |     2 +
+ .../04_TESTS/REGRESSION/week4_baseline.log         |     2 +
+ reports/week5_contact/04_TESTS/TEST_MATRIX.csv     |    17 +
+ reports/week5_contact/05_PHYSICS/EPISODES.csv      |    24 +
+ .../05_PHYSICS/FAILURE/ALIGNED_TIMELINE.csv        |   129 +
+ .../05_PHYSICS/FAILURE/FAILURE_RECEIPT.json        |  1301 ++
+ .../05_PHYSICS/FAILURE/KUKA_NATURAL_FAILURE.json   |   483 +
+ .../05_PHYSICS/FAILURE/kuka_trace.jsonl            |   128 +
+ reports/week5_contact/05_PHYSICS/FR3_EVENTS.csv    |     6 +
+ reports/week5_contact/05_PHYSICS/FR3_TIMELINE.csv  |  1807 +++
+ .../05_PHYSICS/MASK_VS_CONTINUOUS/PAIRED_RAW.csv   |   509 +
+ .../05_PHYSICS/MASK_VS_CONTINUOUS/README.md        |     8 +
+ .../05_PHYSICS/MASK_VS_CONTINUOUS/REPEATS.csv      |     4 +
+ .../05_PHYSICS/MASK_VS_CONTINUOUS/SUMMARY.json     |    48 +
+ .../05_PHYSICS/SUCCESS/ALIGNED_TIMELINE.csv        |   149 +
+ .../05_PHYSICS/SUCCESS/SUCCESS_RECEIPT.json        |   489 +
+ .../week5_contact/05_PHYSICS/SUCCESS/trace.jsonl   |   148 +
+ .../kuka_benchmark_final/RESULT_RECEIPT.json       |   243 +
+ .../RESULT_RECEIPT.json                            |   370 +
+ .../RESULT_RECEIPT.json                            |   409 +
+ .../RESULT_RECEIPT.json                            |   403 +
+ .../kuka_fault_final/RESULT_RECEIPT.json           |   393 +
+ .../kuka_frozen_final/RESULT_RECEIPT.json          |   302 +
+ .../kuka_insertion_fault_final/RESULT_RECEIPT.json |   305 +
+ .../kuka_mask_frozen_final/RESULT_RECEIPT.json     |   331 +
+ .../kuka_repeat_final/RESULT_RECEIPT.json          |   204 +
+ .../05_PHYSICS/kuka_smoke/RESULT_RECEIPT.json      |   386 +
+ .../RESULT_RECEIPT.json                            |   307 +
+ .../week5_contact/06_PERFORMANCE/PERFORMANCE.md    |    16 +
+ .../06_PERFORMANCE/RAW_MEASUREMENTS.csv            |     7 +
+ reports/week5_contact/07_FIGURES/.gitignore        |    14 +
+ .../week5_contact/07_FIGURES/FIGURE_CONTRACT.md    |     8 +
+ .../07_FIGURES/fr3_contact_timeline.pdf            |   Bin 0 -> 57388 bytes
+ .../07_FIGURES/fr3_contact_timeline.png            |   Bin 0 -> 324951 bytes
+ .../07_FIGURES/fr3_contact_timeline.svg            |  3966 ++++++
+ .../07_FIGURES/kuka_frozen_final_env0_episode2.pdf |   Bin 0 -> 36253 bytes
+ .../07_FIGURES/kuka_frozen_final_env0_episode2.png |   Bin 0 -> 229475 bytes
+ .../07_FIGURES/kuka_frozen_final_env0_episode2.svg |  1301 ++
+ .../kuka_insertion_fault_final_env0_episode1.pdf   |   Bin 0 -> 44152 bytes
+ .../kuka_insertion_fault_final_env0_episode1.png   |   Bin 0 -> 302891 bytes
+ .../kuka_insertion_fault_final_env0_episode1.svg   |  3391 +++++
+ .../kuka_natural_failure_near_terminal.png         |   Bin 0 -> 581315 bytes
+ .../07_FIGURES/kuka_success_near_terminal.png      |   Bin 0 -> 490242 bytes
+ .../kuka_success_verified_final_env0_episode1.pdf  |   Bin 0 -> 40361 bytes
+ .../kuka_success_verified_final_env0_episode1.png  |   Bin 0 -> 286489 bytes
+ .../kuka_success_verified_final_env0_episode1.svg  |  1808 +++
+ .../07_FIGURES/mask_vs_continuous.pdf              |   Bin 0 -> 36245 bytes
+ .../07_FIGURES/mask_vs_continuous.png              |   Bin 0 -> 277476 bytes
+ .../07_FIGURES/mask_vs_continuous.svg              |  1195 ++
+ .../07_FIGURES/performance_paired.pdf              |   Bin 0 -> 27702 bytes
+ .../07_FIGURES/performance_paired.png              |   Bin 0 -> 57717 bytes
+ .../07_FIGURES/performance_paired.svg              |   261 +
+ .../07_FIGURES/reset_0_insertion_close_last.png    |   Bin 0 -> 622122 bytes
+ reports/week5_contact/07_FIGURES/reset_0_last.png  |   Bin 0 -> 618654 bytes
+ reports/week5_contact/08_PAPER/DEXTAG_ONE_PAGE.md  |    12 +
+ reports/week5_contact/09_SUBMISSION/CHANGELOG.md   |     7 +
+ .../09_SUBMISSION/CORE_VERSION_VERIFICATION.json   |    62 +
+ reports/week5_contact/09_SUBMISSION/ENVIRONMENT.md |     8 +
+ .../09_SUBMISSION/EXECUTION_RECEIPTS.json          |  1269 ++
+ .../week5_contact/09_SUBMISSION/FINAL_REPORT.md    |     8 +
+ .../09_SUBMISSION/MEASURED_SUMMARY.json            |   462 +
+ .../week5_contact/09_SUBMISSION/PR_DESCRIPTION.md  |    25 +
+ .../09_SUBMISSION/RESULTS_ONE_PAGE.md              |    15 +
+ .../week5_contact/09_SUBMISSION/RUN_COMMANDS.md    |    29 +
+ .../week5_contact/09_SUBMISSION/VALIDATION.json    |     9 +
+ reports/week5_contact/ARTIFACT_MANIFEST.json       |   845 ++
+ tools/audit_week5_evidence.py                      |     8 +-
+ 84 files changed, 37010 insertions(+), 2 deletions(-)
+
+commit 8bb4e0307ea923b04a6fd8cb5200b7d795f14583
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:08:31 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:08:31 2026 +0800
+
+    test: record physical GPU memory independently of CUDA allocator telemetry
+
+ play2perfect/scripts/run_week5_contact.py | 10 +++++++++-
+ tools/analyze_week5_contact.py            |  4 ++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+commit f0f96f4ca2db73796b716bb6fc4dfd0bd077f2b3
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:04:36 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:04:36 2026 +0800
+
+    test: distinguish frozen restore identity from post-warmup physics state
+
+ play2perfect/scripts/run_week5_contact.py |  7 +++++++
+ tools/analyze_week5_contact.py            | 22 ++++++++++++++++++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+commit 19917244d4709b1c611b68d891ecbc48b2b0ab10
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 03:02:32 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 03:02:32 2026 +0800
+
+    test: restore identical team starts for repeated and performance runs
+
+ play2perfect/scripts/run_week5_contact.py |   8 ++
+ tools/audit_week5_evidence.py             | 119 ++++++++++++++++++++++++++++++
+ 2 files changed, 127 insertions(+)
+
+commit 827822aa1cb535bcc442405f86eb41d50318f1f0
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:57:15 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:57:15 2026 +0800
+
+    test: retain start identities and bound frozen-state evaluation to one episode
+
+ play2perfect/scripts/run_week5_contact.py | 11 +++++++++--
+ tools/analyze_week5_contact.py            |  5 +++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+commit af6a8a8ae4de27b71482591e9625befef3c67fc4
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:54:43 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:54:43 2026 +0800
+
+    feat: export measured contact timelines and live-frame insertion depth
+
+ play2perfect/scripts/run_week5_contact.py |   5 +-
+ tools/analyze_week5_contact.py            | 220 ++++++++++++++++++++++++++++++
+ 2 files changed, 224 insertions(+), 1 deletion(-)
+
+commit da7c8adb2e5322b9425e0231fa7fc1f26ab7f35b
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:51:08 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:51:08 2026 +0800
+
+    test: inject overload and direction faults through the physical producer chain
+
+ .../tasks/precise_assembly/spring_socket_env.py         |  9 +++++++++
+ play2perfect/scripts/run_week5_contact.py               | 17 ++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+commit 4d2c643c80cbeaf56265b1d1336a8cb1a1f6e862
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:47:38 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:47:38 2026 +0800
+
+    feat: reproduce paired diagnostics from registered team starts
+
+ play2perfect/scripts/run_week5_contact.py | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+commit 04848ef77ee74e26b0a19268cd2addd4ebd205ef
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:46:37 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:46:37 2026 +0800
+
+    fix: keep frozen task URDF bytes identical across checkouts
+
+ .gitattributes | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit a285acc4edee2b8625388ef43f0be268d83a98a7
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:46:09 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:46:09 2026 +0800
+
+    fix: preserve byte-hashed frozen protocol metadata on Windows
+
+ .gitattributes | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit 908eb4583551cdfa756fc679233271028e87413c
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:45:21 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:45:21 2026 +0800
+
+    test: keep standalone overload checks and scene adapter reproducible
+
+ play2perfect/isaacsimenvs/tasks/precise_assembly/spring_socket_env.py | 3 +--
+ play2perfect/tests/test_r2_overload.py                                | 4 ++++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+commit 32e82c3aed1fef61cc6df44d1169a9d43d25ed64
+Author:     Pandishiliiu <15827228677@163.com>
+AuthorDate: Sat Dec 5 02:44:05 2026 +0800
+Commit:     Pandishiliiu <15827228677@163.com>
+CommitDate: Sat Dec 5 02:44:05 2026 +0800
+
+    feat: integrate pair-specific contact features and stage-gated reward consumption
+
+ play2perfect/evaluation/contact_pairs.py           | 109 ++++++++++
+ play2perfect/evaluation/fr3_contact_adapter.py     | 158 ++++++++++++++
+ .../evaluation/support_residual/eval_loads.py      |  58 +++++
+ .../evaluation/support_residual/overload.py        |  32 +++
+ play2perfect/evaluation/support_residual/policy.py |   3 +
+ play2perfect/evaluation/support_residual/ppo.py    |  53 ++++-
+ play2perfect/evaluation/support_residual/run.py    |  27 ++-
+ .../tasks/precise_assembly/precise_assembly_env.py |   2 +
+ .../tasks/precise_assembly/spring_socket_env.py    |  98 ++++++++-
+ play2perfect/scripts/run_week5_contact.py          | 233 +++++++++++++++++++++
+ play2perfect/scripts/run_week5_fr3.py              |  41 ++++
+ play2perfect/tests/test_contact_pairs.py           |  96 +++++++++
+ play2perfect/tests/test_r2_overload.py             |  87 ++++++++
+ 13 files changed, 977 insertions(+), 20 deletions(-)

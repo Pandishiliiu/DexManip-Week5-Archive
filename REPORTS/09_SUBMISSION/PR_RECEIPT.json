@@ -1,0 +1,28 @@
+{
+  "baseRefName": "main",
+  "headRefName": "tu/week5-contact-pair-reward",
+  "number": 10,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "0001-01-01T00:00:00Z",
+      "conclusion": "",
+      "detailsUrl": "https://github.com/Hengos11/DexManip/actions/runs/47406569675/job/145298601856",
+      "name": "checks",
+      "startedAt": "2026-12-04T19:16:30Z",
+      "status": "IN_PROGRESS",
+      "workflowName": "ci"
+    }
+  ],
+  "url": "https://github.com/Hengos11/DexManip/pull/10",
+  "created_as_draft": false,
+  "pr_diff_inspected": true,
+  "checks_exit_code": 0,
+  "checks_status": "PASS: both reported checks after source/report push; final metadata push rechecks recorded in local FINAL_GIT_RECEIPT",
+  "last_verified_code_commit": "8bb4e03",
+  "source_identity": "All 6 core file hashes match the executed KUKA physics evidence; later changes only analysis/reporting",
+  "head_at_pr_creation": "1c384935d4b58d26673f5099ee0d3659e477b95d",
+  "checks_text": "checks\tpass\t39s\thttps://github.com/Hengos11/DexManip/actions/runs/47406569675/job/145298601856\t\nchecks\tpass\t42s\thttps://github.com/Hengos11/DexManip/actions/runs/47406587920/job/145298667763\t\n",
+  "leakcheck_exit_code": 0
+}

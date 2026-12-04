@@ -1,0 +1,32 @@
+[
+  {
+    "figure": "fr3_contact_timeline",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\fr3_contact_timeline.pdf\nminimum required: 5 pt\nminimum found: 5 pt\ntext runs: 84\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  },
+  {
+    "figure": "performance_paired",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\performance_paired.pdf\nminimum required: 5 pt\nminimum found: 6 pt\ntext runs: 12\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  },
+  {
+    "figure": "mask_vs_continuous",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\mask_vs_continuous.pdf\nminimum required: 5 pt\nminimum found: 7 pt\ntext runs: 33\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  },
+  {
+    "figure": "kuka_success_verified_final_env0_episode1",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\kuka_success_verified_final_env0_episode1.pdf\nminimum required: 5 pt\nminimum found: 6 pt\ntext runs: 69\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  },
+  {
+    "figure": "kuka_frozen_final_env0_episode2",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\kuka_frozen_final_env0_episode2.pdf\nminimum required: 5 pt\nminimum found: 6 pt\ntext runs: 67\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  },
+  {
+    "figure": "kuka_insertion_fault_final_env0_episode1",
+    "exit_code": 0,
+    "output": "Nature Figure PDF Text Audit\npdf: reports\\week5_contact\\07_FIGURES\\kuka_insertion_fault_final_env0_episode1.pdf\nminimum required: 5 pt\nminimum found: 6 pt\ntext runs: 69\nbelow minimum: 0\nverdict: PASS\nnote: Tf scanning does not replace final-size visual inspection or account for every PDF transform\n"
+  }
+]

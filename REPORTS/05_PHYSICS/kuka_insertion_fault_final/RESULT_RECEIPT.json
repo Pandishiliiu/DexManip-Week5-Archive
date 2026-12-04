@@ -1,0 +1,305 @@
+{
+  "status": "PASS",
+  "source": "REAL_GPU_PHYSICS",
+  "platform": "KUKA-left-Sharpa",
+  "support_mode": "spring",
+  "seed": 700000,
+  "checkpoint_sha256": "7e61015dad660430ab07bab4f715c90c6f76b84cc358da6be81319a6aee09990",
+  "commit": "827822aa1cb535bcc442405f86eb41d50318f1f0",
+  "residual_checkpoint": null,
+  "residual_mode": "zero reference; existing formal R2 reward consumer",
+  "unavailable": [
+    "right_hand_peg",
+    "left_hand_socket",
+    "contact_pos",
+    "friction",
+    "wrench"
+  ],
+  "frozen_start": {
+    "initial_state_id": "week4-test-000",
+    "candidate_id": "cand_00001_s2026112500_e10_t129",
+    "source_group": "wave_2026112500_env_10_episode0",
+    "evaluation_seed": 700000,
+    "rigid": {
+      "path": "cand_00001_s2026112500_e10_t129/rigid.npz",
+      "sha256": "617c6e75e590e4ae6e28067b5b9d9819252c95f697f72ce68a3cecc0b9f01d88"
+    },
+    "dynamic": {
+      "path": "cand_00001_s2026112500_e10_t129/dynamic.npz",
+      "sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464"
+    },
+    "hold_passed": true,
+    "insertion_evaluation": "not_run",
+    "training_exclusion": "all source-group frames reserved from training and tuning"
+  },
+  "restore": {
+    "max_abs_error": 0.0,
+    "field_max_abs_errors": {
+      "joint_pos": 0.0,
+      "joint_vel": 0.0,
+      "root.robot": 0.0,
+      "root.object": 0.0,
+      "root.hole": 0.0,
+      "root.table": 0.0,
+      "root.goal_viz": 0.0,
+      "buffer._cur_targets": 0.0,
+      "buffer._prev_targets": 0.0,
+      "buffer._action_queue": 0.0,
+      "buffer._obs_queue": 0.0,
+      "buffer._object_state_queue": 0.0,
+      "buffer._object_forces": 0.0,
+      "buffer._object_torques": 0.0,
+      "buffer._random_force_prob": 0.0,
+      "buffer._random_torque_prob": 0.0,
+      "buffer._successes": 0.0,
+      "buffer._near_goal_steps": 0.0,
+      "buffer._lifted_object": 0.0,
+      "buffer._object_init_z": 0.0,
+      "buffer._table_z_per_env": 0.0,
+      "buffer._closest_keypoint_max_dist": 0.0,
+      "buffer._closest_fingertip_dist": 0.0,
+      "buffer.hole_pos": 0.0,
+      "buffer.hole_quat_wxyz": 0.0,
+      "buffer.is_random_goal_env": 0.0,
+      "buffer.env_max_goals": 0.0,
+      "buffer._prelude_pose_world": 0.0,
+      "buffer.retract_phase": 0.0,
+      "buffer.retract_succeeded": 0.0,
+      "buffer._just_entered_retract": 0.0,
+      "buffer._just_retracted": 0.0,
+      "buffer.goal_pos_obs_noise": 0.0,
+      "buffer.goal_yaw_obs_noise": 0.0,
+      "buffer.episode_length_buf": 0.0,
+      "buffer.reset_buf": 0.0,
+      "buffer.reset_terminated": 0.0,
+      "buffer.reset_time_outs": 0.0,
+      "support.nominal_pose_w": 0.0,
+      "support.reference_pose_w": 0.0,
+      "support.desired_xy": 0.0,
+      "support.applied_xy": 0.0,
+      "support.force_w": 0.0,
+      "support.torque_w": 0.0
+    },
+    "physics_steps_during_restore": 0,
+    "exact_continuation": false
+  },
+  "criteria_protocol": {
+    "protocol": "chen-week4-initial-state-evaluation-v1",
+    "status": "frozen_by_chen_pending_team_alignment",
+    "scope": "initial state supply and matched three-condition evaluation contract; no residual training implemented here",
+    "base_code_commit": "6a0888e",
+    "code_identity": "delivery commit and per-file hashes in release manifest; base commit alone does not identify later edits",
+    "base_checkpoint_sha256": "7e61015dad660430ab07bab4f715c90c6f76b84cc358da6be81319a6aee09990",
+    "base_checkpoint_bytes": 217700467,
+    "base_policy": "original frozen KUKA+Sharpa tight_insertion, deterministic inference",
+    "freeze": [
+      "base network parameters",
+      "base normalization buffers",
+      "no evaluation transitions in training replay",
+      "no outcome-driven replacement of frozen starts"
+    ],
+    "task": "tight_insertion",
+    "goal_mode": "preInsertAndFinal",
+    "robot": "kuka_sharpa",
+    "conditions": [
+      "rigid_fixed",
+      "spring_zero_residual",
+      "spring_learned_reference"
+    ],
+    "physics_dt_s": 0.00833333333,
+    "control_decimation": 2,
+    "policy_history": "reset_rnn_before_restore; rebuild first observation preserving saved delay queues",
+    "counter_mode": "preserve_source",
+    "exact_continuation": false,
+    "evaluation_seed_rule": "700000 + zero-based frozen manifest index; identical across conditions",
+    "max_control_steps": 2500,
+    "timeout_note": "preserve original per-stage timer and original resets on subgoal success; record remaining steps at restore",
+    "criteria": {
+      "definition": "unmodified original task all_subgoals_and_withdrawal; record terminal before auto-reset",
+      "success_steps": 10,
+      "insertion_success_tolerance": 0.01,
+      "retract_success_tolerance": 0.005,
+      "retract_distance_threshold_m": 0.1,
+      "keypoint_scale": 1.5,
+      "note": "raw config tolerances; actual keypoint threshold comes from original task code, not direct root-position error",
+      "exclude_short_episodes": false
+    },
+    "support": {
+      "translation_stiffness_N_m": [
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "translation_damping_Ns_m": [
+        200.0,
+        200.0,
+        200.0
+      ],
+      "rotation_stiffness_Nm_rad": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "rotation_damping_Nms_rad": [
+        2.83,
+        2.83,
+        2.83
+      ],
+      "gravity_compensation": true,
+      "nominal_reference": "captured socket root pose",
+      "initial_reference_offset_m": [
+        0.0,
+        0.0
+      ],
+      "additional_initial_perturbation": "none; use captured physical variation equally across conditions",
+      "table_collision": "retained",
+      "reference_command": "absolute world XY offset from nominal, metres; not per-step delta",
+      "reference_xy_limit_m": 0.01,
+      "reference_xy_speed_limit_m_s": 0.02,
+      "reference_update": "once per original control step; wrench recomputed every physics substep",
+      "zero_vs_learned": "identical dynamic profile with commands enabled; zero controller requests [0,0], learned controller supplies bounded offsets",
+      "parameter_basis": "Chen engineering defaults for initial interface; not ResFiT hyperparameters or hardware calibration"
+    },
+    "start_selection": {
+      "target": 20,
+      "one_per_source_group": true,
+      "rule": "original manifest order, first candidate passing unchanged geometric and single-env double-hold screening per source; keep all failures",
+      "collection_reserved_seed_range": [
+        2026112500,
+        2026112503
+      ],
+      "training_exclusion": "all source groups of these reserved waves, including rejected and unselected frames",
+      "legacy_pool": "13 previously held-out single-env passers available only with explicit source-use caveat; prefer new reserved sources",
+      "selection_must_not_use": [
+        "downstream insertion success",
+        "learned residual score",
+        "test-time tuning"
+      ]
+    },
+    "hold_protocol": "evaluation/week3/hold_protocol.json unchanged; whole-hand region envelope gate retained",
+    "results": [
+      "initial_state_id",
+      "source_group",
+      "seed",
+      "condition",
+      "success",
+      "last_stage",
+      "withdrawn",
+      "termination_flags",
+      "remaining_steps_at_restore",
+      "control_steps",
+      "physics_substeps",
+      "sim_time_s",
+      "wall_s",
+      "socket_displacement_and_rotation",
+      "reference_offset",
+      "code_and_weight_hashes"
+    ],
+    "research_basis": {
+      "paper": "Residual Off-Policy RL for Finetuning Behavior Cloning Policies, arXiv:2509.19301v1",
+      "url": "https://arxiv.org/html/2509.19301v1",
+      "sections": "III-B and IV-A",
+      "used_principles": "frozen base and isolated residual; matched conditions for comparison",
+      "not_transferred": "BC action chunking, robot-action additive residual, off-policy algorithm, training hyperparameters, 20 Hz control rate",
+      "project_difference": "existing RL base, support-reference XY control, existing PPO training interface maintained by Luo"
+    }
+  },
+  "protocol_sha256": "9190fb7dc7baf5e659543fceadccededc315e35795f9c6c980aa599b70b0e901",
+  "reset_probes": [
+    {
+      "initial_object_z_m": 0.6234898567199707,
+      "min_object_z_m": 0.5456437468528748,
+      "max_object_z_m": 0.6234898567199707,
+      "final_object_position_m": [
+        0.0978691577911377,
+        -0.12581321597099304,
+        0.5456437468528748
+      ],
+      "table_pose": [
+        0.0,
+        0.0,
+        0.3799999952316284,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fell": false,
+      "ejected": false,
+      "first_invalid_physics_step": null,
+      "first_invalid_object_position_m": null,
+      "first_invalid_object_velocity_m_s": null,
+      "physics_steps": 24,
+      "duration_s": 0.19999999992,
+      "object_fall_height_m": 0.1,
+      "table_half_extents_xy_m": [
+        0.2375,
+        0.2
+      ],
+      "reason": null,
+      "first_invalid_time_s": null
+    }
+  ],
+  "criteria": {
+    "criteria_version": "tight_insertion_withdrawal_v1",
+    "insertion": "all_subgoals_reached",
+    "final_insertion_keypoint_tolerance_m": 0.015,
+    "consecutive_near_goal_steps": 10,
+    "withdrawal_required": true,
+    "withdrawal_keypoint_tolerance_m": 0.0075,
+    "withdrawal_mean_fingertip_distance_threshold_m": 0.1
+  },
+  "physics_dt": 0.00833333333,
+  "control_dt": 0.01666666666,
+  "num_envs": 1,
+  "base_observation_shape": [
+    1,
+    140
+  ],
+  "residual_observation_shape": [
+    1,
+    18
+  ],
+  "pair_map": {
+    "peg_socket": {
+      "pair_id": "peg_socket",
+      "measured_body": "/World/envs/env_.*/Hole/hole",
+      "filtered_body": "/World/envs/env_.*/Object/lpeg_matchedmass",
+      "hand_side": null,
+      "fingers": 1
+    }
+  },
+  "sensor_shapes": {
+    "peg_socket_contact": [
+      1,
+      1,
+      1,
+      3
+    ]
+  },
+  "initial_state_sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+  "base_state_before_sha256": "36acfaa350d2daf93c2dd6761aac7dc44aaabb9b056ec60475a6886a0803e7b8",
+  "matched_initial_state_hashes": [
+    "aeb965d8ea3d7db551f5fab6fb62776cbe2a4c297fcb9d68ee704d4665ac0d27"
+  ],
+  "base_state_after_sha256": "36acfaa350d2daf93c2dd6761aac7dc44aaabb9b056ec60475a6886a0803e7b8",
+  "base_frozen_unchanged": true,
+  "measurements": [
+    {
+      "repeat": 0,
+      "enabled": true,
+      "wall_s": 24.525422000093386,
+      "env_steps_s": 9.785764338696644,
+      "control_step_ms": 102.18925833372244,
+      "peak_allocated": 68029440,
+      "peak_reserved": 92274688,
+      "device_used_bytes": 8585216000,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "steps": 240
+    }
+  ],
+  "normal_contact_steps": 167,
+  "trace_sha256": "80e3868389ec4fc5758671350994041ad6b23735a21b98eee8991e775396fd8b",
+  "termination": "bounded diagnostic; natural done flags retained",
+  "note": "Diagnostic R2 consumption, no PPO training or success-rate claim"
+}

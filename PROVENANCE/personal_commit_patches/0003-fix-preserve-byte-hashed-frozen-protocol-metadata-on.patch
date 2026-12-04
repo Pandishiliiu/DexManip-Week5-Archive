@@ -1,0 +1,22 @@
+From a285acc4edee2b8625388ef43f0be268d83a98a7 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 02:46:09 +0800
+Subject: [PATCH 03/14] fix: preserve byte-hashed frozen protocol metadata on
+ Windows
+
+---
+ .gitattributes | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitattributes
+
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..952cc4d
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,2 @@
++# Frozen release metadata is byte-hashed; never rewrite line endings.
++play2perfect/assets/evaluation/week4/test_starts_v1/*.json -text
+-- 
+2.53.0.windows.2
+

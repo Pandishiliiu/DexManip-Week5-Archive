@@ -1,0 +1,42 @@
+{
+  "final_delivery_commit": "05a6f5832c2241a890a1273006b781225c5a3946",
+  "branch": "tu/week5-contact-pair-reward",
+  "base": "main",
+  "pr": "https://github.com/Hengos11/DexManip/pull/10",
+  "status": "",
+  "core_execution_commit": "8bb4e03",
+  "final_success_execution_commit": "f0f96f4c",
+  "core_differences_since_execution": "",
+  "git_diff_check_exit_code": 0,
+  "final_ci_exit_code": 0,
+  "pr_view": {
+    "baseRefName": "main",
+    "headRefName": "tu/week5-contact-pair-reward",
+    "headRefOid": "05a6f5832c2241a890a1273006b781225c5a3946",
+    "number": 10,
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T19:19:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/Hengos11/DexManip/actions/runs/47406895440/job/145299744560",
+        "name": "checks",
+        "startedAt": "2026-12-04T19:18:23Z",
+        "status": "COMPLETED",
+        "workflowName": "ci"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T19:18:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/Hengos11/DexManip/actions/runs/47406880823/job/145299693884",
+        "name": "checks",
+        "startedAt": "2026-12-04T19:18:18Z",
+        "status": "COMPLETED",
+        "workflowName": "ci"
+      }
+    ],
+    "url": "https://github.com/Hengos11/DexManip/pull/10"
+  }
+}

@@ -1,0 +1,4 @@
+# Frozen release metadata is byte-hashed; never rewrite line endings.
+play2perfect/assets/evaluation/week4/test_starts_v1/*.json -text
+play2perfect/assets/urdf/peg_in_hole/lpeg_matchedmass/lpeg_matchedmass.urdf -text
+play2perfect/assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf -text

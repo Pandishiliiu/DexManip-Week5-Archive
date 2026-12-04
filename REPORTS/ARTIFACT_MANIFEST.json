@@ -1,0 +1,1020 @@
+{
+  "version": "week5-contact-delivery-v1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "core_commit": "8bb4e03",
+  "files": [
+    {
+      "path": "reports/week5_contact/00_STATUS/BLOCKERS.md",
+      "bytes": 1722,
+      "sha256": "e6abeda38c128765c0cd48c1a1087ac7b5e24324a54d0f6eb8e0d4372f8d2e69",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/00_STATUS/PROGRESS.md",
+      "bytes": 471,
+      "sha256": "f52e1ecae06d95bce7439192ff9629a58a3658aea3f86b4415baa9da762d541f",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/00_STATUS/TASK_CHECKLIST.md",
+      "bytes": 1389,
+      "sha256": "ae53399d955043913d076e878f4bf0b75ab70d61eb2372f8ebd906fe8cce879d",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/01_REPOSITORY/BASELINE_MANIFEST.json",
+      "bytes": 725,
+      "sha256": "a91a5ee24742c340b6f0a1cf47b7def306c9e4304adc25192ef3961d04e76954",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/01_REPOSITORY/DEPENDENCY_MAP.md",
+      "bytes": 1120,
+      "sha256": "c7ffb48dc3188fc6e3d91e3b00be728b1818385fca7367a2626a362619765c81",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/01_REPOSITORY/REPOSITORY_AUDIT.md",
+      "bytes": 1322,
+      "sha256": "83e78861247bf4d5a06cacdda9353c937bf11589f694bb743041daa3d60c207c",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/02_INTERFACE/CONTACT_INTERFACE.md",
+      "bytes": 2986,
+      "sha256": "a202cb91ab0299b4433ecdfbd9f377aedeb6cc29e03e7e837650f711ee5c9e95",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/02_INTERFACE/CONTACT_PAIR_MAP.md",
+      "bytes": 2027,
+      "sha256": "e6467b6539ae7bb5cb41043eb7ef6b03a4ff48ccfce1c2f31b957d4ec7dd9f89",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/02_INTERFACE/DATAFLOW.md",
+      "bytes": 1028,
+      "sha256": "578afe40243c4dcbdfb9f24f2c05b6d9de65fdb9a5aa40008fd53527d8b235ad",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/03_REWARD/REWARD_CONSUMPTION.md",
+      "bytes": 1934,
+      "sha256": "12d0419a3d014feccea7fb397a27cca0bbfd6a6ce28ebb3993207bb0e545daf8",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/03_REWARD/REWARD_DEPENDENCY_MATRIX.csv",
+      "bytes": 1140,
+      "sha256": "e8e0b14e3300ae63d1b96d105f5473f1badc0d0d55961b81596fb53f109d7bfe",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/03_REWARD/REWARD_GATE_CONTRACT.md",
+      "bytes": 1769,
+      "sha256": "d4e60f806bb2c2b7c70657a86ef4f7094d45bf1e9d5d1dcb1f4a122348d58c11",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/FAULT_EVIDENCE.json",
+      "bytes": 263075,
+      "sha256": "cc903ad9e6ca55fd7eb2c50f3455e3e6b2de548ac4b506a6c2589fbe4f3019d7",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/PDF_QA.json",
+      "bytes": 2373,
+      "sha256": "e351606227cb156454985b82fbc9bcd642f2db5aea45a2ef3f0cc1eae7e2370b",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/current.log",
+      "bytes": 101,
+      "sha256": "fc66a4710e597c75084d1713e41c8bcf5096f80c4d09ff303acf06d80854f8c3",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/figure_preflight.log",
+      "bytes": 1939,
+      "sha256": "a7052ce1d7c4e6620d2da13fb922f12d263cedc599cfde4401c15af75ec39f71",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/final_unit.log",
+      "bytes": 101,
+      "sha256": "e3a301bf0a0ac789b5c1d30f6f26100222fb432d597df9d4dd55fb2ef3779ba4",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/unit.xml",
+      "bytes": 6161,
+      "sha256": "6b2c07eb94a96b2181ac9b3937a375b8f7af48ad50b02eb0b41bf27696d88ffa",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/REGRESSION/week4_baseline.log",
+      "bytes": 101,
+      "sha256": "d4822f59b8765137fd99a510d74fff1046142566e7f87ddc4c077d968727dea7",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/04_TESTS/TEST_MATRIX.csv",
+      "bytes": 2375,
+      "sha256": "bfacd208e2b0774925029b0ed8fdf4558de47ecd224bc7bb1ccc40e18d38196e",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/EPISODES.csv",
+      "bytes": 2573,
+      "sha256": "7dcade1e3d2fcbf107c85b51e0987249bd0c664c90ddcd9b2a93e367eafaf6f5",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FAILURE/ALIGNED_TIMELINE.csv",
+      "bytes": 69830,
+      "sha256": "82082dc5480ed432b25225b65ce47dcfa8e49d33d425253dd89b495f3d5ef98e",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FAILURE/FAILURE_RECEIPT.json",
+      "bytes": 41055,
+      "sha256": "f5ada8619b4c5b473604c8744ad1e44f5fb42e7c76c339a8d3ce5c651d60db6d",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FAILURE/KUKA_NATURAL_FAILURE.json",
+      "bytes": 8920,
+      "sha256": "d1c8ce9f18bffaca91f0e3a8f1c9b9e707bcebcee63e51d7d6d269395d99aa70",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FAILURE/kuka_trace.jsonl",
+      "bytes": 467113,
+      "sha256": "f6e9d0f3e5968b71c92bfa16d1f068211df13654567e6e82cf135137e6312655",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FR3_EVENTS.csv",
+      "bytes": 156,
+      "sha256": "f329bb66c4cb6a6818ce0ddf2aa3fdfa505b150f610496b6aad507973ffbf631",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/FR3_TIMELINE.csv",
+      "bytes": 492003,
+      "sha256": "7404b384903c5904de7ed4cd450edb29831858b0857cc46b563926adebb67c51",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/MASK_VS_CONTINUOUS/PAIRED_RAW.csv",
+      "bytes": 81277,
+      "sha256": "7726b77cc75f4e41ddbd68a373ebc67b65de5adcef9420bf9d51669fc2591b23",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/MASK_VS_CONTINUOUS/README.md",
+      "bytes": 1192,
+      "sha256": "72c8ac7b36942b01c7d333fee010c8a9c6786b54b1c5f31dd61a9a62ac0cbb39",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/MASK_VS_CONTINUOUS/REPEATS.csv",
+      "bytes": 367,
+      "sha256": "1ca63a2860412cbeddc4e998931fe9e2a90ae2129a1140c4ad907494182f209f",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/MASK_VS_CONTINUOUS/SUMMARY.json",
+      "bytes": 1627,
+      "sha256": "e64fde1d863512e41ca16964bcde6bbb191310cf1a3af8e28dac02d7fcbe1722",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/SUCCESS/ALIGNED_TIMELINE.csv",
+      "bytes": 79010,
+      "sha256": "da82604286c368660b1a266f6f12939ab4ae8c66a63546860a4a01bcde9c1182",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/SUCCESS/SUCCESS_RECEIPT.json",
+      "bytes": 9010,
+      "sha256": "5c04c4276934c6051108afb9089fd0a2f7313de704f99df2de34b17709dc7452",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/SUCCESS/trace.jsonl",
+      "bytes": 541051,
+      "sha256": "24fb281e4db9f2d16cc20bc8198e7b3be15651bf70035295e4597786d96f66ef",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_benchmark_final/RESULT_RECEIPT.json",
+      "bytes": 6822,
+      "sha256": "9c6166755718c7b3e25e846d2777cf92686d204ad9efb53b9cee53fb9ef14c95",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_benchmark_matched_final/RESULT_RECEIPT.json",
+      "bytes": 13399,
+      "sha256": "6660fa71a8d1598aa5bcc5aea72fd0522533b7cc528f0c7c921254dcbac4a0ed",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_benchmark_telemetry_final/RESULT_RECEIPT.json",
+      "bytes": 14851,
+      "sha256": "64566057d40c0a4e534086bf6bfb5a221faabdd0daba581537d4c4f5e6929a6e",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_benchmark_verified_final/RESULT_RECEIPT.json",
+      "bytes": 14593,
+      "sha256": "83180ed5f195f655732f70f096fc96da7a316d90d7f8a85ef88777b2fb246e5c",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_fault_final/RESULT_RECEIPT.json",
+      "bytes": 8167,
+      "sha256": "cef300d85edcecb44caf8afd2c11efbaa290b7c4ea3a21059de4a66f7b3c4b9a",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_frozen_final/RESULT_RECEIPT.json",
+      "bytes": 11108,
+      "sha256": "0aac81edd9ee5ff4e425edaaa79c26e80e91c1b89010494a7e3e0c9915c45a0e",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_insertion_fault_final/RESULT_RECEIPT.json",
+      "bytes": 11224,
+      "sha256": "21501d542e0e7c675688fee986eda49651a535b7c39f0088f7af6163920ef310",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_mask_frozen_final/RESULT_RECEIPT.json",
+      "bytes": 12096,
+      "sha256": "d9ffa73b236cf2fac43c90ac5f1dbee37aa7fb510749e936a5570b937b66b916",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_repeat_final/RESULT_RECEIPT.json",
+      "bytes": 5524,
+      "sha256": "a148fec19688f254356d56c32621130eec8abf2f1733aff815571501de4772a2",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_smoke/RESULT_RECEIPT.json",
+      "bytes": 7722,
+      "sha256": "66bb5050fa5789eb3ebf79d87846fca5115aff7827fc2025f3cf6c602435e40a",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/05_PHYSICS/kuka_success_verified_final/RESULT_RECEIPT.json",
+      "bytes": 11356,
+      "sha256": "2b8658c9057bf2a6d66992276bb0e4c054aca1a0669a29a839cee198b176c2d7",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/06_PERFORMANCE/PERFORMANCE.md",
+      "bytes": 1715,
+      "sha256": "dfe0944a4ff61977e933a8a14515ae797b2f470d78c6cbc3b431761c84c36e8a",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/06_PERFORMANCE/RAW_MEASUREMENTS.csv",
+      "bytes": 945,
+      "sha256": "278bf601e1df001692a3ab5daa4c5df9b05b03ede44dc2a54aa06f68025025fc",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/.gitignore",
+      "bytes": 442,
+      "sha256": "b5c3cfaa2dce46e432c1dd0166fe8467c7d93acecb7d6f72cb90a3b9f42707e2",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/FIGURE_CONTRACT.md",
+      "bytes": 1243,
+      "sha256": "a37ed33d4f8d8a8bbb5e2e4c5823de289df282d26c12680ada0a96eb4c5c106d",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/fr3_contact_timeline.pdf",
+      "bytes": 57388,
+      "sha256": "06b2c2ebf822240012386a62a03a81d580a36ee4e9afb585c86b9ef270b267c4",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/fr3_contact_timeline.png",
+      "bytes": 324951,
+      "sha256": "9c7a50e0f47991a56b9399aee0af8e79521431c98b46f71d231f51eee12935fa",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/fr3_contact_timeline.svg",
+      "bytes": 123470,
+      "sha256": "80ee59133b0f1b36abf6d4ac82e04abfe656f3a544f82cbbb5b8c40405cae6cb",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_frozen_final_env0_episode2.pdf",
+      "bytes": 36253,
+      "sha256": "431414784d0d74fc74f9f231a5699459b281c297eeed4666c26fd1c251947dd3",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_frozen_final_env0_episode2.png",
+      "bytes": 229475,
+      "sha256": "22da659bd4a1ce58aaf0146381d0c8ed27c2a887f08786db1a463ec40f537f6e",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_frozen_final_env0_episode2.svg",
+      "bytes": 47441,
+      "sha256": "a0e2987422e0c8ecc5ae51fe3267643446c91968db4b617061881747e858ab05",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_insertion_fault_final_env0_episode1.pdf",
+      "bytes": 44152,
+      "sha256": "548cacc500ee97ba9ca1060607ef10371b56ee58b50179d1da81a968dc9341b9",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_insertion_fault_final_env0_episode1.png",
+      "bytes": 302891,
+      "sha256": "c64ecc7d1d64af9467dcbc9f7af902c49cb933ddc9b8f233a2941e9aa8a34cb1",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_insertion_fault_final_env0_episode1.svg",
+      "bytes": 104322,
+      "sha256": "d222ab0507cd3fb120741c99037ed1b44268664a9c9c658370de98268a7aae21",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_natural_failure_near_terminal.png",
+      "bytes": 581315,
+      "sha256": "2810c05495f8bd30ee896b9e4c75d07825fb91f3822bad5905dc450fd1be09d6",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_success_near_terminal.png",
+      "bytes": 490242,
+      "sha256": "418a1003386aa13d90aa74c0225002d8a239ed217cf1f7329a481d4adda1d4ab",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_success_verified_final_env0_episode1.pdf",
+      "bytes": 40361,
+      "sha256": "3ea82a6d5c105871b8b74dac9176553dd9f0cd4c37ff8107abdf67e850b4d95b",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_success_verified_final_env0_episode1.png",
+      "bytes": 286489,
+      "sha256": "0ba6ef267d6810ac58164dc276279f0151c926c0ff1016b1d76129f7d7bcc77a",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/kuka_success_verified_final_env0_episode1.svg",
+      "bytes": 61564,
+      "sha256": "cfffceaef6d5f5f179712a676179fc906ba39ce380571841680d3c5ed1235340",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/mask_vs_continuous.pdf",
+      "bytes": 36245,
+      "sha256": "375e6e75964bd297c5f01704559e6afc34fe10939aaf63de96e86476ca3d4687",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/mask_vs_continuous.png",
+      "bytes": 277476,
+      "sha256": "59c1d93daf6103c8c9fbcb72bfb2e495748944cbe962e0b9bf8e0fab46a707c6",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/mask_vs_continuous.svg",
+      "bytes": 37399,
+      "sha256": "1b7519be3ec066acb9444480c5cc0d180dc77bc01fdd6c83e52da3c12a75be05",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/performance_paired.pdf",
+      "bytes": 27702,
+      "sha256": "d8a0d60b35208634cedfa4d2037e00414d21d72a226855de75e3e51468d919b2",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/performance_paired.png",
+      "bytes": 57717,
+      "sha256": "91166cb4764996517cb34b1288b0b35fdd763c4cb4d5b9778a61abc83e4543cd",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/performance_paired.svg",
+      "bytes": 10549,
+      "sha256": "5980ec8614c5d5ce28d7561b66378803d986da8c7f1c29162de53991526854ca",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/reset_0_insertion_close_last.png",
+      "bytes": 622122,
+      "sha256": "6699512bbe8b164e816c58a10d1c58b36ea0323535076694c4059bcc084d6030",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/07_FIGURES/reset_0_last.png",
+      "bytes": 618654,
+      "sha256": "b783bf9e75e1dfaff0ba42beb3b1de8c96fbccc46af16555c7d46d784e271ef6",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/08_PAPER/DEXTAG_ONE_PAGE.md",
+      "bytes": 2522,
+      "sha256": "a55973ef4835ee3548d204f81e8b7c23765009badaef670459cfc80956e52d91",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/CHANGELOG.md",
+      "bytes": 912,
+      "sha256": "71f67f0e293c95d54b74dc8b8cfde355ae90275e770e718e99cb8f333629c9ff",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/CORE_VERSION_VERIFICATION.json",
+      "bytes": 2554,
+      "sha256": "081cdd6f47c82d426289ed0136628e6ae6a3011e6436c123d094f9ff93c6d3e1",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/ENVIRONMENT.md",
+      "bytes": 990,
+      "sha256": "e05fa8355d4ed47c73f00d2fd0853e09e81d57a289b1478d1290e571cf5287f4",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/EXECUTION_RECEIPTS.json",
+      "bytes": 138012,
+      "sha256": "923e9542f742461553cea49b9ff6faabe6da60f96749d53e9974b36cca821782",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/FINAL_REPORT.md",
+      "bytes": 1413,
+      "sha256": "294b945936d199e830d4d019e140c070d0d0a27d9408d8b64b1a878c2e2c68c3",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/MEASURED_SUMMARY.json",
+      "bytes": 13302,
+      "sha256": "0c96c6d941ed1fbc115a0302aa56c214725fc0475b81d99f839e2f2ce30e1353",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/PR_DESCRIPTION.md",
+      "bytes": 4433,
+      "sha256": "1e463aba09d5b75001fa6bee2ea43e333fe8b95cb6c2d84362c99bc039c0730c",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/PR_RECEIPT.json",
+      "bytes": 1277,
+      "sha256": "fb229b4bf45db6e969df794b5fc91399e47182aa707a8ed6fe5a45ffdb3cf249",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/RESULTS_ONE_PAGE.md",
+      "bytes": 2527,
+      "sha256": "64ecb44e54a7904eb78be635a328fd856e133848911dc1c81f8ed1fe3915c3dd",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/RUN_COMMANDS.md",
+      "bytes": 2960,
+      "sha256": "1b9ddb5bfd7a7d8f6c87f4c538efcb5caf82957904b3ae4ba722061c0dd148dc",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    },
+    {
+      "path": "reports/week5_contact/09_SUBMISSION/VALIDATION.json",
+      "bytes": 450,
+      "sha256": "61d746f78d8a287b45699895134abe32eadec08d42b609c9809247ea5bfd1927",
+      "scope": "GIT_LIGHTWEIGHT_EVIDENCE"
+    }
+  ],
+  "local_raw": [
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/collision_settings_readback.json",
+      "bytes": 1985,
+      "sha256": "c69a600c3b35ebf272cf56e43422049c0558d7f70c953f5bab8c2427dbb6a0c7",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/contact_pairs.jsonl",
+      "bytes": 12319711,
+      "sha256": "56764f00d196f1593dcca30d89ca57b5d9e31af64047adc0f427003d6781a02c",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/effective_config.json",
+      "bytes": 8862,
+      "sha256": "fd78f5ac77442a17185237f629b2bd41e5108ee00e78e66ea451c1fdd00d3f58",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/episode_events.jsonl",
+      "bytes": 748,
+      "sha256": "b24ebeebeba0c6f5526196632dbf6de09025ab3a989fb585a5de72032db0413d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/metrics.jsonl",
+      "bytes": 10971044,
+      "sha256": "4a03678a2acf5ebb14e70c100f944c1c54c20420647364b4d9e23f7dfd830b06",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/peg_contact_diagnostic.jsonl",
+      "bytes": 20951826,
+      "sha256": "5edb0f0db7de0fb963769e5060c36c1d70a2d179f35f040f68b811f1ecee497d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0.mp4",
+      "bytes": 306889,
+      "sha256": "236639625f2a0e041123223b39d29d03a2f178af6cb1f55ba9889c9540920f9a",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0_control_stop.json",
+      "bytes": 449,
+      "sha256": "9d5ee22478e7118cd239281f6acddecef3e6824dbe12262da7bf1e929e93acb3",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0_frames.json",
+      "bytes": 74688,
+      "sha256": "bfc5c183e654361291bdfedc009adf7e609c7ba8d736ad3d0a8bee58f45b37f1",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0_insertion_close.mp4",
+      "bytes": 499231,
+      "sha256": "d7e4d507551c054de12dea6581e744a6ff123938f62a36fcf028111495bd29a1",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0_insertion_close_frames.json",
+      "bytes": 75759,
+      "sha256": "48f827d7d1d3fda36a85417cc5d191397b5b785e1bce036357b9c4da7737538d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/reset_0_media.json",
+      "bytes": 3569,
+      "sha256": "54478a8049a8a0e83b0b47c46ae38e8ccf79fdbd3d41446034a9c912a606c426",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001/result.json",
+      "bytes": 172507,
+      "sha256": "873a5cfb45bb2c22440d688f26a75a5909aa2f6b51953155a33703e2c10c020d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001/collision_settings_readback.json",
+      "bytes": 1985,
+      "sha256": "c69a600c3b35ebf272cf56e43422049c0558d7f70c953f5bab8c2427dbb6a0c7",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001/contact_pairs.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001/effective_config.json",
+      "bytes": 8862,
+      "sha256": "fd78f5ac77442a17185237f629b2bd41e5108ee00e78e66ea451c1fdd00d3f58",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001/peg_contact_diagnostic.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001/result.json",
+      "bytes": 10882,
+      "sha256": "d500e6880fab21cc959c53e0616e848789b12ef94a5053a667cf70b64ae0d920",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/collision_settings_readback.json",
+      "bytes": 1985,
+      "sha256": "c69a600c3b35ebf272cf56e43422049c0558d7f70c953f5bab8c2427dbb6a0c7",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/contact_pairs.jsonl",
+      "bytes": 10977590,
+      "sha256": "9f580bd7858b69fbe8fd4c8a35d33bf0f4544504bc1bf9c594ece8c21cfaa532",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/effective_config.json",
+      "bytes": 8862,
+      "sha256": "fd78f5ac77442a17185237f629b2bd41e5108ee00e78e66ea451c1fdd00d3f58",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/episode_events.jsonl",
+      "bytes": 712,
+      "sha256": "868ceca60e65b39ba04bcce801a206e4ded1e0f6b47bc262680708c918e3db35",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/metrics.jsonl",
+      "bytes": 15624221,
+      "sha256": "7f4681994161d30bdc8622c9b04cc4df2b8e2aae0582a201fda8dc1a846a66f8",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/peg_contact_diagnostic.jsonl",
+      "bytes": 26738389,
+      "sha256": "c05cc052d1834ca5cc86f85d90150f93246acae6d25e77f524fd5758150a61bc",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002/result.json",
+      "bytes": 197547,
+      "sha256": "d0b90b76c6cb40845659aff3c1b24b7b5512c72e4caa0bf296d2fa073e9082e7",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_final/initial_state.json",
+      "bytes": 3227,
+      "sha256": "412742b20caea55c9ddacf10513039e56c7c3e4906035dd6604427c1b7683286",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_final/result.json",
+      "bytes": 32233,
+      "sha256": "59de2ba9b6235d6072d90e89941c2b46cc6d9c2ba57bf3314fcc2ad79500dd7d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_final/trace.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_matched_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_matched_final/result.json",
+      "bytes": 38805,
+      "sha256": "9db80a60696f853b5feaa2b171cca4af5ceff2e6fdeee3cd8fd4a45194c3e8a4",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_matched_final/trace.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_telemetry_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_telemetry_final/result.json",
+      "bytes": 40257,
+      "sha256": "cb3a8023502e3965a90466760ff2c287aaad97d54221dbf470c0afda4e3fae5f",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_telemetry_final/trace.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_verified_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_verified_final/result.json",
+      "bytes": 39999,
+      "sha256": "bf6c8ff3710339fdaad43083d371f28e9590a21a85e4df0c36c7901998395f0d",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_verified_final/trace.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_fault_final/initial_state.json",
+      "bytes": 3227,
+      "sha256": "412742b20caea55c9ddacf10513039e56c7c3e4906035dd6604427c1b7683286",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_fault_final/result.json",
+      "bytes": 33578,
+      "sha256": "508d292fe3df457f7ac84258adf96f7a249ef05a94c61279941f7d7959322d5a",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_fault_final/trace.jsonl",
+      "bytes": 614124,
+      "sha256": "e08b1faf06629a8118d981b31e4cbd4b9a84acff6f75bf0d1e7ca6747f8d490a",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_frozen_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_frozen_final/result.json",
+      "bytes": 36514,
+      "sha256": "6db66566e788bf9d1c71ba440c85186bb8cf9b628de8e48f8ca18d3c0b4ee1df",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_frozen_final/trace.jsonl",
+      "bytes": 2198544,
+      "sha256": "370bf7b286854ec685250d25668fbcce6fa9f98c49a3df11089f753af144bb5c",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_insertion_fault_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_insertion_fault_final/result.json",
+      "bytes": 36630,
+      "sha256": "921d9139becb5a61a3b9f3edc56fceef68ec04653db3f3742899932bef7d75ae",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_insertion_fault_final/trace.jsonl",
+      "bytes": 884384,
+      "sha256": "80e3868389ec4fc5758671350994041ad6b23735a21b98eee8991e775396fd8b",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_mask_frozen_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_mask_frozen_final/result.json",
+      "bytes": 37502,
+      "sha256": "3714b1d588f806e77077990437791c4645aa3a8424967906aa38d5910965b61e",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_mask_frozen_final/trace.jsonl",
+      "bytes": 1898615,
+      "sha256": "aa56d94cc7ce100cfa88eab19737af636d321b9282aab968ef2ceba4fa27f0fd",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_repeat_final/initial_state.json",
+      "bytes": 3227,
+      "sha256": "412742b20caea55c9ddacf10513039e56c7c3e4906035dd6604427c1b7683286",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_repeat_final/result.json",
+      "bytes": 30935,
+      "sha256": "dafec250b095bace0b30ac9b08b009584f98228941a52067de3d689f02518d3f",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_repeat_final/trace.jsonl",
+      "bytes": 4462764,
+      "sha256": "8c476272c588924d0415b3503e49a0f8c967afe42d28326dd36ed8b5f842af5c",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_smoke/result.json",
+      "bytes": 32920,
+      "sha256": "44d35c20d5b01c3f07d0ca355ac88b715784dd598e593e6fb5d71197f979a1fe",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_smoke/trace.jsonl",
+      "bytes": 373421,
+      "sha256": "ce01b04eb964bcda2485e5f25b1385de6c9e3c71532ed52dd163c3dab2c9be36",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_success_verified_final/initial_state.json",
+      "bytes": 2333,
+      "sha256": "bcd804576794c0e4a680ac72c11d0803b7a77ec76d12bd4ada37c6cd6adda429",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_success_verified_final/result.json",
+      "bytes": 36762,
+      "sha256": "6f980823c62c9eb128719b0e9cf1bff7f835464525a1d7f688d8d9a55f7a7675",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_success_verified_final/trace.jsonl",
+      "bytes": 884284,
+      "sha256": "ec1828cfed478a076af34e1fe9b7372be70c9e46ac13f58db6554c72b9e3fbb2",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/analysis.log",
+      "bytes": 13304,
+      "sha256": "a16ec9b008501f9bfd5d0240ff67e75b362c0f580f9de26bb0919bc0097bd1fa",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/created_pr.json",
+      "bytes": 80,
+      "sha256": "8a1bb3ff4cdf21e87c74c9fa6cb6fba2b5fbb741dbde85ff002d58693c0da240",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/delivery_location.json",
+      "bytes": 69,
+      "sha256": "e131ff4ca98625fd1f12a0e941dbcbd86224d683f126bc541fef4454337a135f",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/diff_check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/diff_check_final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/encoding_comparison.log",
+      "bytes": 1629,
+      "sha256": "270e1f99df1cf6d7a2ca8f204d258789647d9737999e98775fe501ad1a81d347",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/evidence_audit.log",
+      "bytes": 4205,
+      "sha256": "8f463d3e51d78b7b4b94ef1a0c03e32cd75d257ea6971997ec91ec2b7fdbda30",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_final_001.log",
+      "bytes": 803093,
+      "sha256": "796e41da3b957659a158077029bf393c48f90062199fd5e5c5b92ca593ec4796",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_001.log",
+      "bytes": 805921,
+      "sha256": "81a8c898a271953e850126f2f167fa63a179d0a261ae3a1591e60552f42e6119",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/fr3_pairs_002.log",
+      "bytes": 805921,
+      "sha256": "99d42ba04cd7d7219601e554f4f88897b179f08a983b5d50534eae1486b9c337",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_final.log",
+      "bytes": 20772,
+      "sha256": "c6a4da0f36ed968fc453bbd1ecc6d2e734a9629e0af54ce43bec11ec3a3f9c0f",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_matched_final.log",
+      "bytes": 20425,
+      "sha256": "1c752319b6dc4e6def54e7d7cc0a3b3bf13510bf4358d9f826e9efa10402abef",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_telemetry_final.log",
+      "bytes": 20899,
+      "sha256": "f9bede608a26cb35b3ea3ce0fc7e9a80641831a40957f0d8862f5cd5a06cb0b8",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_benchmark_verified_final.log",
+      "bytes": 21374,
+      "sha256": "07cfed095f6ccdc951bfc271d9d30b5dd17832e619384ffcfff6f1002154b848",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_fault_final.log",
+      "bytes": 19137,
+      "sha256": "bacdd734017435ec2d2d2a123bdbc9b6266ce2bff3fab30896448995cfe01a52",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_frozen_final.log",
+      "bytes": 18901,
+      "sha256": "d6e66a487e8fcb31f839cdc82bd1d50500f8de8a5b499a1d6e94397849f2df2a",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_insertion_fault_final.log",
+      "bytes": 20039,
+      "sha256": "fa0fd4af8b66bf78369fd243d2e40e66281a1d35cfb3ca1e228b072a1ce8791e",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_mask_frozen_final.log",
+      "bytes": 21779,
+      "sha256": "504c57b3c7444b1997784f35f1a09fff20f91084c91bdc585fd56fb6e18e0d67",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_repeat_final.log",
+      "bytes": 24450,
+      "sha256": "2549034014400c93bba42708da6ed650dafe4af52d135613be3a58527cb46492",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_smoke.log",
+      "bytes": 19515,
+      "sha256": "e80b2e81ab37112d2da2bb1ea13793c4854c89a5ad9da0abb90482f42dc1d554",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_success.mp4",
+      "bytes": 1266318,
+      "sha256": "ba56e1eaf0a13958b0818912dbad69deca944a9a4df0538df1f4094ffcd05777",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/kuka_success_verified_final.log",
+      "bytes": 19827,
+      "sha256": "3e444aa5c065ee03111e898e58119250a3b4ab814b690f61a6a6d25662c29f03",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/leakcheck.log",
+      "bytes": 18,
+      "sha256": "755161b416b4dd6ee9b119db8c4465ab2c0aacdc9aaaf83814bde2221de0b096",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/matched_suite_processes.json",
+      "bytes": 2055,
+      "sha256": "bc29dfa4fee626d87762eb8fda02ce76228b3d9d3543bff2a75f0050477e155b",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/origin_smoke.log",
+      "bytes": 1075,
+      "sha256": "a17779b5f1a60553987d97c35b3db6d132e7de1bd9077bac8021bcd64b4c6f46",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/pr_view.json",
+      "bytes": 494,
+      "sha256": "c937e6736dda8e7e041c652cc28e188c86ab92e45b94f88bb9bd99165d3eccb2",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/suite_processes.json",
+      "bytes": 2585,
+      "sha256": "364b0dbe82f6a928fbc3bae926bb82c2f8380ae591c45b37d33ddf4e3950f7d9",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    },
+    {
+      "path": "play2perfect/runs/week5/verified_benchmark_process.json",
+      "bytes": 605,
+      "sha256": "b6f1c01d1c7f4c3c2d217eb0e1869f2ec0b9472162467386ec850e5679f545bd",
+      "scope": "LOCAL_RAW_NOT_IN_GIT"
+    }
+  ],
+  "note": "Manifest excludes its own hash. Source dependencies, full USD cache, weights and environments are not delivered in Git.",
+  "pr_url": "https://github.com/Hengos11/DexManip/pull/10"
+}

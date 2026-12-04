@@ -1,0 +1,17 @@
+test_id,name,status,scope,evidence,reason
+T01,valid_zero_contact,PASS,REAL_GPU_PHYSICS,fr3_final_001/contact_pairs.jsonl,Fresh target-pair zero is valid; unused padding slots are not counted
+T02,correct_three_object_pairs,PASS,REAL_GPU_PHYSICS,fr3_final_001/contact_pairs.jsonl,All three explicitly filtered pairs simultaneously establish real contact
+T03,other_object_contact_not_target,PASS,REAL_GPU_PHYSICS,fr3_final_001/contact_pairs.jsonl,Same measured peg has right-hand contact while socket filter remains zero; wrong identity is separately unit-tested
+T04,single_channel_missing,PASS,REAL_GPU_PHYSICS,fr3_final_001/contact_pairs.jsonl,Independent channels and unrelated peg/socket reward source retain validity
+T05,missing_pair_disables_reward,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,
+T06,stale_sample_disables_reward,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,
+T07,recovery_reenables_source,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,Reward also requires the actual task stage; fresh data alone is not positive reward
+T08,nonfinite_input_isolated,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,
+T09,noninsertion_stage_contact_disabled,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl; kuka_repeat_final/trace.jsonl,
+T10,direction_invalid_disables_lateral,PASS,REAL_PHYSICS_CHAIN_FAULT_INJECTION,kuka_insertion_fault_final/trace.jsonl,Only source/direction metadata injected; raw physical matrix separately retained
+T11,total_overload_penalty,PASS,REAL_PHYSICS_CHAIN_FAULT_INJECTION,kuka_insertion_fault_final/trace.jsonl,"Injected world-X 20N at 10N limit yields relative excess 1, reward -1"
+T12,lateral_overload_penalty,PASS,REAL_PHYSICS_CHAIN_FAULT_INJECTION,kuka_insertion_fault_final/trace.jsonl,20N perpendicular to live socket axis at 5N limit yields reward -3
+T13,two_physical_environments_distinct,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,
+T14,env0_reset_preserves_env1,PASS,REAL_GPU_PHYSICS,kuka_fault_final/result.json,"Actual env._reset_idx([0]); force, valid, age, episode snapshots before/after; no intervening physics"
+T15,late_episode_rejected,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,Old batch cannot refresh timestamp; an earlier valid current-episode sample may remain usable until timeout
+T16,post_reset_new_sample_recovery,PASS,REAL_GPU_PHYSICS,kuka_fault_final/trace.jsonl,

@@ -1,0 +1,462 @@
+{
+  "fr3": {
+    "physics_samples": 1806,
+    "duration_s": 15.05,
+    "pair_contact_samples": {
+      "right_hand_peg": 1782,
+      "left_hand_socket": 1236,
+      "peg_socket": 3
+    },
+    "pair_invalid_samples": {
+      "right_hand_peg": 36,
+      "left_hand_socket": 24,
+      "peg_socket": 0
+    },
+    "max_force_n": 0.1180092712159939,
+    "max_lateral_n": 0.11800927119472238,
+    "reward_diagnostic_nonzero": 0,
+    "events": [
+      [
+        0.008333333333333333,
+        "hold"
+      ],
+      [
+        7.008333333333334,
+        "approach"
+      ],
+      [
+        10.008333333333333,
+        "align"
+      ],
+      [
+        11.008333333333333,
+        "insert"
+      ],
+      [
+        15.008333333333333,
+        "insert_hold"
+      ]
+    ]
+  },
+  "kuka": [
+    {
+      "run": "kuka_fault_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 51,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 0,
+      "invalid_samples": 15,
+      "max_force_n": 0.0,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_fault_final_env0_episode1.png"
+    },
+    {
+      "run": "kuka_fault_final",
+      "env_id": 1,
+      "episode_id": 1,
+      "steps": 100,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 47,
+      "invalid_samples": 0,
+      "max_force_n": 21.60414695739746,
+      "nonzero_overload_reward_steps": 7,
+      "natural_done": false,
+      "figure": "kuka_fault_final_env1_episode1.png"
+    },
+    {
+      "run": "kuka_fault_final",
+      "env_id": 0,
+      "episode_id": 2,
+      "steps": 49,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 0,
+      "invalid_samples": 0,
+      "max_force_n": 0.0,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_fault_final_env0_episode2.png"
+    },
+    {
+      "run": "kuka_frozen_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 148,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 37,
+      "invalid_samples": 0,
+      "max_force_n": 12.068836212158203,
+      "nonzero_overload_reward_steps": 2,
+      "natural_done": true,
+      "figure": "kuka_frozen_final_env0_episode1.png"
+    },
+    {
+      "run": "kuka_frozen_final",
+      "env_id": 0,
+      "episode_id": 2,
+      "steps": 128,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 11,
+      "invalid_samples": 0,
+      "max_force_n": 3.9708058834075928,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": true,
+      "figure": "kuka_frozen_final_env0_episode2.png"
+    },
+    {
+      "run": "kuka_frozen_final",
+      "env_id": 0,
+      "episode_id": 3,
+      "steps": 324,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 69,
+      "invalid_samples": 0,
+      "max_force_n": 12.549086570739746,
+      "nonzero_overload_reward_steps": 7,
+      "natural_done": false,
+      "figure": "kuka_frozen_final_env0_episode3.png"
+    },
+    {
+      "run": "kuka_insertion_fault_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 234,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 167,
+      "invalid_samples": 15,
+      "max_force_n": 35.78678894042969,
+      "nonzero_overload_reward_steps": 71,
+      "natural_done": true,
+      "figure": "kuka_insertion_fault_final_env0_episode1.png"
+    },
+    {
+      "run": "kuka_mask_frozen_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 234,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 167,
+      "invalid_samples": 0,
+      "max_force_n": 35.78678894042969,
+      "nonzero_overload_reward_steps": 69,
+      "natural_done": true,
+      "figure": "kuka_mask_frozen_final_env0_episode1.png"
+    },
+    {
+      "run": "kuka_mask_frozen_final",
+      "env_id": 0,
+      "episode_id": 3,
+      "steps": 130,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 63,
+      "invalid_samples": 0,
+      "max_force_n": 16.04521369934082,
+      "nonzero_overload_reward_steps": 11,
+      "natural_done": true,
+      "figure": "kuka_mask_frozen_final_env0_episode3.png"
+    },
+    {
+      "run": "kuka_mask_frozen_final",
+      "env_id": 0,
+      "episode_id": 5,
+      "steps": 144,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 77,
+      "invalid_samples": 0,
+      "max_force_n": 27.768882751464844,
+      "nonzero_overload_reward_steps": 12,
+      "natural_done": true,
+      "figure": "kuka_mask_frozen_final_env0_episode5.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 223,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 67,
+      "invalid_samples": 0,
+      "max_force_n": 17.411155700683594,
+      "nonzero_overload_reward_steps": 7,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env0_episode1.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 1,
+      "steps": 127,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 67,
+      "invalid_samples": 0,
+      "max_force_n": 25.64533805847168,
+      "nonzero_overload_reward_steps": 9,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env1_episode1.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 2,
+      "steps": 113,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 14,
+      "invalid_samples": 0,
+      "max_force_n": 9.256033897399902,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_repeat_final_env1_episode2.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 2,
+      "steps": 17,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 0,
+      "invalid_samples": 0,
+      "max_force_n": 0.0,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_repeat_final_env0_episode2.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 3,
+      "steps": 183,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 42,
+      "invalid_samples": 0,
+      "max_force_n": 20.263839721679688,
+      "nonzero_overload_reward_steps": 6,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env0_episode3.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 3,
+      "steps": 105,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 49,
+      "invalid_samples": 0,
+      "max_force_n": 29.677661895751953,
+      "nonzero_overload_reward_steps": 7,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env1_episode3.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 4,
+      "steps": 133,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 57,
+      "invalid_samples": 0,
+      "max_force_n": 18.68465805053711,
+      "nonzero_overload_reward_steps": 8,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env1_episode4.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 4,
+      "steps": 57,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 19,
+      "invalid_samples": 0,
+      "max_force_n": 1.2493922710418701,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_repeat_final_env0_episode4.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 5,
+      "steps": 201,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 56,
+      "invalid_samples": 0,
+      "max_force_n": 26.69367027282715,
+      "nonzero_overload_reward_steps": 13,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env0_episode5.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 6,
+      "steps": 121,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 61,
+      "invalid_samples": 0,
+      "max_force_n": 18.85391616821289,
+      "nonzero_overload_reward_steps": 10,
+      "natural_done": true,
+      "figure": "kuka_repeat_final_env1_episode6.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 1,
+      "episode_id": 7,
+      "steps": 119,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 71,
+      "invalid_samples": 0,
+      "max_force_n": 17.56684112548828,
+      "nonzero_overload_reward_steps": 5,
+      "natural_done": false,
+      "figure": "kuka_repeat_final_env1_episode7.png"
+    },
+    {
+      "run": "kuka_repeat_final",
+      "env_id": 0,
+      "episode_id": 6,
+      "steps": 39,
+      "complete_success": false,
+      "insertion_success": false,
+      "contact_samples": 0,
+      "invalid_samples": 0,
+      "max_force_n": 0.0,
+      "nonzero_overload_reward_steps": 0,
+      "natural_done": false,
+      "figure": "kuka_repeat_final_env0_episode6.png"
+    },
+    {
+      "run": "kuka_success_verified_final",
+      "env_id": 0,
+      "episode_id": 1,
+      "steps": 234,
+      "complete_success": true,
+      "insertion_success": true,
+      "contact_samples": 167,
+      "invalid_samples": 0,
+      "max_force_n": 35.78678894042969,
+      "nonzero_overload_reward_steps": 69,
+      "natural_done": true,
+      "figure": "kuka_success_verified_final_env0_episode1.png"
+    }
+  ],
+  "performance": {
+    "initial_state_hashes": [
+      "306c4c012de2c9f0f47c2eb8e98ed1ae17dc6bfccf86db64c50bfcb9279b54ba",
+      "dcabbe3d6ccace88bf00554247268746199fde1d801e8cc455d29090d133820d",
+      "0e716448b563d2dc566447a5bbf5ac270125489e9d302e67b74e4e2f95ce2c2d",
+      "5a8f2cda280c4939678c9bd8984b5b668c214c982307f6e2ab08b5919fbf6bf4",
+      "52ca8aa6c4b3d812cad6d6d1f4496f6b7e597c87e36dc091b3fe243edad58e45",
+      "dcabbe3d6ccace88bf00554247268746199fde1d801e8cc455d29090d133820d"
+    ],
+    "same_initial_state": true,
+    "restore_receipts": [
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      },
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      },
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      },
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      },
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      },
+      {
+        "initial_state_sha256": "08a8aa320ce60f5b63f37a502b2bb6e7a46df133be5ef7c0295bde7d61b3a464",
+        "restore_max_abs_error": 0.0,
+        "warmup_steps": 20
+      }
+    ],
+    "hash_timing": "after physics warmup for benchmark; before measured loop otherwise",
+    "False": {
+      "env_steps_s": {
+        "mean": 13.414688915452121,
+        "sd": 1.227800632845273
+      },
+      "control_step_ms": {
+        "mean": 74.95165625005029,
+        "sd": 6.668473083821252
+      },
+      "peak_allocated": {
+        "mean": 68024149.33333333,
+        "sd": 1182.4133513003535
+      },
+      "peak_reserved": {
+        "mean": 92274688,
+        "sd": 0.0
+      },
+      "device_used_bytes": {
+        "mean": 8585216000,
+        "sd": 0.0
+      },
+      "nvidia_smi_card_memory_mib": {
+        "mean": 7240,
+        "sd": 0.0
+      }
+    },
+    "True": {
+      "env_steps_s": {
+        "mean": 9.376890216814656,
+        "sd": 1.3118586927542504
+      },
+      "control_step_ms": {
+        "mean": 107.95260166632943,
+        "sd": 14.021691077874003
+      },
+      "peak_allocated": {
+        "mean": 68024832,
+        "sd": 0.0
+      },
+      "peak_reserved": {
+        "mean": 92274688,
+        "sd": 0.0
+      },
+      "device_used_bytes": {
+        "mean": 8585216000,
+        "sd": 0.0
+      },
+      "nvidia_smi_card_memory_mib": {
+        "mean": 7240,
+        "sd": 0.0
+      }
+    },
+    "throughput_change_percent": -30.099831044060977
+  }
+}

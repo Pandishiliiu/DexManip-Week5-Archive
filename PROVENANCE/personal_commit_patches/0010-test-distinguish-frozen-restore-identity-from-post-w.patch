@@ -1,0 +1,87 @@
+From f0f96f4ca2db73796b716bb6fc4dfd0bd077f2b3 Mon Sep 17 00:00:00 2001
+From: Pandishiliiu <15827228677@163.com>
+Date: Sat, 5 Dec 2026 03:04:36 +0800
+Subject: [PATCH 10/14] test: distinguish frozen restore identity from
+ post-warmup physics state
+
+---
+ play2perfect/scripts/run_week5_contact.py |  7 +++++++
+ tools/analyze_week5_contact.py            | 22 ++++++++++++++++++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/play2perfect/scripts/run_week5_contact.py b/play2perfect/scripts/run_week5_contact.py
+index bd2f7a9..cd36cbe 100644
+--- a/play2perfect/scripts/run_week5_contact.py
++++ b/play2perfect/scripts/run_week5_contact.py
+@@ -197,6 +197,7 @@ def main():
+         rows = []
+         benchmarks = []
+         reset_hashes = []
++        prewarmup_restore_receipts = []
+         measurement_steps = min(args.steps, 80) if args.benchmark else args.steps
+         modes = [False,True,True,False,False,True] if args.benchmark else [True]*args.repeats
+         with (args.output / "trace.jsonl").open("w", encoding="utf8") as stream:
+@@ -217,6 +218,10 @@ def main():
+                         restored=load_start(env,args.release,entry,"spring_zero_residual")
+                         if restored["max_abs_error"]>1e-6:raise RuntimeError("Benchmark frozen restore exceeds tolerance")
+                         obs=first_observation(env,base)
++                    prewarmup_restore_receipts.append(dict(
++                        initial_state_sha256=entry["dynamic"]["sha256"] if args.initial_state_index is not None else None,
++                        restore_max_abs_error=restored["max_abs_error"] if args.initial_state_index is not None else None,
++                        warmup_steps=20))
+                     for _ in range(20):
+                         residual_obs = controller.observation()
+                         active = controller.active_mask(residual_obs)
+@@ -268,6 +273,8 @@ def main():
+                     peak_allocated=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved(),
+                     device_used_bytes=total-free, gpu=torch.cuda.get_device_name(), steps=measurement_steps))
+         report["matched_initial_state_hashes"] = reset_hashes
++        report["initial_hash_timing"] = "after physics warmup for benchmark; before measured loop otherwise"
++        report["prewarmup_restore_receipts"] = prewarmup_restore_receipts
+         report["base_state_after_sha256"] = frozen_identity()
+         report["base_frozen_unchanged"] = report["base_state_before_sha256"] == report["base_state_after_sha256"]
+         report.update(status="PASS" if report["base_frozen_unchanged"] else "FAIL", measurements=benchmarks,
+diff --git a/tools/analyze_week5_contact.py b/tools/analyze_week5_contact.py
+index 945039d..4d1195f 100644
+--- a/tools/analyze_week5_contact.py
++++ b/tools/analyze_week5_contact.py
+@@ -204,9 +204,16 @@ def main():
+         if (run/"trace.jsonl").exists() and "benchmark" not in run.name:
+             summary["kuka"].extend(plot_kuka(run,args.report))
+     csv_write(args.report/"05_PHYSICS/EPISODES.csv",summary["kuka"])
+-    benchmark=args.runs/"kuka_benchmark_final/result.json"
++    benchmark=args.runs/"kuka_benchmark_verified_final/result.json"
+     if benchmark.exists():
+-        data=read(benchmark)["measurements"];csv_write(args.report/"06_PERFORMANCE/RAW_MEASUREMENTS.csv",data)
++        measured=read(benchmark)
++        data=measured["measurements"];csv_write(args.report/"06_PERFORMANCE/RAW_MEASUREMENTS.csv",data)
++        summary["performance"]["initial_state_hashes"]=measured.get("matched_initial_state_hashes")
++        summary["performance"]["same_initial_state"]=bool(measured.get("prewarmup_restore_receipts")) and all(
++            x["restore_max_abs_error"]<=1e-6 for x in measured["prewarmup_restore_receipts"]) and len({
++            x["initial_state_sha256"] for x in measured["prewarmup_restore_receipts"]})==1
++        summary["performance"]["restore_receipts"]=measured.get("prewarmup_restore_receipts")
++        summary["performance"]["hash_timing"]=measured.get("initial_hash_timing")
+         for enabled in (False,True):
+             subset=[r for r in data if r["enabled"]==enabled]
+             summary["performance"][str(enabled)]={key:{"mean":statistics.mean(r[key] for r in subset),
+@@ -214,6 +221,17 @@ def main():
+                 ("env_steps_s","control_step_ms","peak_allocated","peak_reserved","device_used_bytes")}
+         a=summary["performance"]["False"]["env_steps_s"]["mean"];b=summary["performance"]["True"]["env_steps_s"]["mean"]
+         summary["performance"]["throughput_change_percent"]=(b/a-1)*100
++        fig,ax=plt.subplots(figsize=(3.5,2.5),layout="constrained")
++        for repeat in range(3):
++            values=[next(r["env_steps_s"] for r in data if r["repeat"]==repeat and r["enabled"]==enabled) for enabled in (False,True)]
++            ax.plot([0,1],values,"o-",lw=.7,markersize=3,color=".6")
++        means=[summary["performance"][str(e)]["env_steps_s"]["mean"] for e in (False,True)]
++        sd=[summary["performance"][str(e)]["env_steps_s"]["sd"] for e in (False,True)]
++        ax.errorbar([0,1],means,yerr=sd,fmt="o",color="#246487",capsize=3,markersize=4)
++        ax.set_xticks([0,1],["Pair processing off","Pair processing on"])
++        ax.set_ylabel("Environment steps / s")
++        ax.set_title("Matched sensor configuration; n=3, mean ± SD")
++        save(fig,args.report/"07_FIGURES/performance_paired")
+     (args.report/"09_SUBMISSION/MEASURED_SUMMARY.json").write_text(json.dumps(summary,indent=2),encoding="utf8")
+     print(json.dumps(summary,indent=2))
+ 
+-- 
+2.53.0.windows.2
+

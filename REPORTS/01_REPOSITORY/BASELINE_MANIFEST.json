@@ -1,0 +1,18 @@
+{
+  "base": "a8f84f11fca250c25b66252a9e1f49f77f13e1de",
+  "reward_dependency": "255b36f34c3c2245a6bb5f9a90a75fdf85fde0f7",
+  "fr3_dependency": "ad6e09e8fa551104969e27f3ea3e6763b3229fe1",
+  "upstream_reused_files": [
+    "evaluation/support_residual/overload.py",
+    "evaluation/support_residual/eval_loads.py",
+    "evaluation/support_residual/ppo.py",
+    "tests/test_r2_overload.py",
+    "evaluation/support_residual/run.py",
+    "isaacsimenvs/tasks/precise_assembly/spring_socket_env.py"
+  ],
+  "fr3_dependency_scope": "separate ignored archive; not in personal PR",
+  "original_checkout_dirty": "preserved untouched",
+  "python": "Python 3.11.9",
+  "isaac_sim": "5.1.0.0",
+  "isaac_lab": "2.3.2.post1"
+}

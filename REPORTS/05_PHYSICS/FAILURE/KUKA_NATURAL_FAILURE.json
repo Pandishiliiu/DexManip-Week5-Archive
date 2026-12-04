@@ -1,0 +1,483 @@
+{
+  "run": "kuka_frozen_final",
+  "episode_id": [
+    2
+  ],
+  "local_step": 276,
+  "sim_time": 4.5999999981599995,
+  "terminal_row": {
+    "episode_id": [
+      2
+    ],
+    "sim_time": 4.5999999981599995,
+    "control_step": 276,
+    "physics_step": 552,
+    "stage": [
+      0
+    ],
+    "peg_socket": {
+      "contact_value": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "contact_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "valid": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "age_s": [
+        [
+          [
+            0.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "episode_id": [
+        2
+      ],
+      "last_value": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "last_update_s": [
+        [
+          [
+            4.5999999981599995,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "initialized": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "available": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "sample_state": [
+        [
+          [
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "scene_version": "kuka-sharpa-tight-insertion",
+      "robot_id": "kuka-left-sharpa",
+      "support_mode": "spring",
+      "contact_pair_id": "peg_socket",
+      "hand_side": null,
+      "finger_id": null,
+      "measured_body": "/World/envs/env_.*/Hole/hole",
+      "filtered_body": "/World/envs/env_.*/Object/lpeg_matchedmass",
+      "force_frame": "world",
+      "force_units": "N",
+      "friction_w": null,
+      "torque_w": null,
+      "force_w": [
+        [
+          [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      ],
+      "force_valid": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "direction_valid": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "contact_valid": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "configured": [
+        [
+          [
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "sample_time": [
+        [
+          [
+            4.5999999981599995,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "consume_time": 4.599999904632568,
+      "env_id": [
+        0
+      ],
+      "contact_pos": null,
+      "contact_pos_valid": [
+        [
+          [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    "raw_sensor_force_w": [
+      [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    ],
+    "producer_input_force_w": [
+      [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    ],
+    "producer_input_present": [
+      [
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    ],
+    "producer_input_sampled": [
+      [
+        [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ]
+    ],
+    "producer_input_episode": [
+      2
+    ],
+    "direction_valid": [
+      true
+    ],
+    "right_hand_peg": null,
+    "left_hand_socket": null,
+    "legacy_left_hand_peg": null,
+    "relative_position_socket_m": [
+      [
+        0.020076250657439232,
+        0.2576116621494293,
+        -0.4381622076034546
+      ]
+    ],
+    "relative_orientation_socket_wxyz": [
+      [
+        0.15700088441371918,
+        -0.9105382561683655,
+        0.10655393451452255,
+        -0.3673105239868164
+      ]
+    ],
+    "relative_position_error": [
+      0.7208632826805115
+    ],
+    "insertion_depth": [
+      0.5775924921035767
+    ],
+    "insertion_depth_definition": "projection of actual L-peg tip minus socket mouth, along live socket inward axis; URDF main bar 0.25m and mouth z=0.06m",
+    "socket_displacement": [
+      5.478056482388638e-05
+    ],
+    "overload_eligible": [
+      [
+        false,
+        false
+      ]
+    ],
+    "overload_excess": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "other_reward_components": {
+      "fingertip_delta_rew": [
+        0.0
+      ],
+      "lifting_rew": [
+        0.0
+      ],
+      "lift_bonus_rew": [
+        0.0
+      ],
+      "keypoint_rew": [
+        0.0
+      ],
+      "kuka_actions_penalty": [
+        -0.018876513466238976
+      ],
+      "hand_actions_penalty": [
+        -0.04433869197964668
+      ],
+      "bonus_rew": [
+        0.0
+      ],
+      "total_reward": [
+        -0.06321520358324051
+      ],
+      "retract_rew": [
+        0.0
+      ]
+    },
+    "physics_reward": [
+      -0.06321520358324051
+    ],
+    "fault": "normal",
+    "termination_flags": {
+      "object_z_m": [
+        0.09183862060308456
+      ],
+      "mean_fingertip_distance_m": [
+        0.6533101797103882
+      ],
+      "max_keypoint_distance_m": [
+        0.7208632826805115
+      ],
+      "object_lifted": [
+        false
+      ],
+      "retract_phase": [
+        false
+      ],
+      "table_drop_candidate": [
+        false
+      ]
+    },
+    "insertion_success": [
+      false
+    ],
+    "withdrawal_success": [
+      false
+    ],
+    "frame": "frames/physics_0000552.png",
+    "repeat": 0,
+    "local_step": 276,
+    "consumed_episode": [
+      2
+    ],
+    "consumed_valid": [
+      [
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    ],
+    "consumed_age_s": [
+      [
+        [
+          0.0,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    ],
+    "residual_active": [
+      true
+    ],
+    "reward_branch": "formal_R2_step_env",
+    "reward_components": [
+      [
+        0.0,
+        0.9966265559196472,
+        0.0,
+        -0.0,
+        -0.0
+      ]
+    ],
+    "overload_reward": [
+      [
+        -0.0,
+        -0.0
+      ]
+    ],
+    "total_reward": [
+      0.9966265559196472
+    ],
+    "done": [
+      true
+    ]
+  },
+  "observed_failure": "Natural object drop: object world z=0.09184m at termination; no insertion/withdrawal success. Exact internal done flag was not captured in this early harness, so reason is an observed classification.",
+  "nearest_frame_time": 4.5999999981599995,
+  "frame": "07_FIGURES/kuka_natural_failure_near_terminal.png",
+  "selection": "Complete unsuccessful second episode after automatic reset; not perturbed or censored"
+}

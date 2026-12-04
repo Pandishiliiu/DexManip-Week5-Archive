@@ -1,0 +1,30 @@
+{
+  "account": "Pandishiliiu",
+  "repository_url": "https://github.com/Pandishiliiu/DexManip-Week5-Archive",
+  "visibility": "private",
+  "release_url": "https://github.com/Pandishiliiu/DexManip-Week5-Archive/releases/tag/week5-20261205",
+  "release_draft": false,
+  "archive_repository_commit": "7652e8754000f3975ab223a4dcfac9cb82fe533e",
+  "source_team_commit": "05a6f5832c2241a890a1273006b781225c5a3946",
+  "github_assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/Pandishiliiu/DexManip-Week5-Archive/releases/download/week5-20261205/SHA256SUMS.txt",
+      "bytes": 103,
+      "local_digest": "sha256:8192c47a17858d40af2d2c1c82a5529c7c0424aaf84633a35566b4e98332e2e6",
+      "github_digest": "sha256:8192c47a17858d40af2d2c1c82a5529c7c0424aaf84633a35566b4e98332e2e6",
+      "verified": true
+    },
+    {
+      "name": "Week5_Complete_Results_20261205.zip",
+      "url": "https://github.com/Pandishiliiu/DexManip-Week5-Archive/releases/download/week5-20261205/Week5_Complete_Results_20261205.zip",
+      "bytes": 84266793,
+      "local_digest": "sha256:134f8e5cc51f7650dce40d095fd933aeb8b43a9c2fcbe44a2eb3b36f203be8e2",
+      "github_digest": "sha256:134f8e5cc51f7650dce40d095fd933aeb8b43a9c2fcbe44a2eb3b36f203be8e2",
+      "verified": true
+    }
+  ],
+  "package_manifest_verified_files": 345,
+  "package_manifest_mismatches": 0,
+  "all_code_reports_figures_provenance_tracked": true
+}
